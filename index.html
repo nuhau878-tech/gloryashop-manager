@@ -38,7 +38,7 @@ let db=loadSavedData()||{products:baseProducts.map(p=>({...p,stocks:{}})),sales:
 function save(){try{window.localStorage.setItem('gloryashop_db',JSON.stringify(db))}catch(e){/* Some Android content:// viewers block browser storage; keep the session working. */}renderAll()}
 function money(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
 function today(){return new Date().toISOString().slice(0,10)}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('headerSub').textContent=id==='home'?'Manajemen Usaha dan Pertanian Dieng':id==='farmHome'?'Pembukuan Pertanian':id==='salesHome'?'Pembukuan Penjualan':document.querySelector('#'+id+' h2')?.textContent||'GLORYA\\'SHOP MANAGER';renderAll()}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('headerSub').textContent=id==='home'?'Manajemen Usaha dan Pertanian Dieng':id==='farmHome'?'Pembukuan Pertanian':id==='salesHome'?'Pembukuan Penjualan':document.querySelector('#'+id+' h2')?.textContent||'GLORYA\'SHOP MANAGER';renderAll()}
 function goHome(){show('home')}
 function openBusiness(which){show(which==='sales'?'salesHome':'farmHome')}
 function key(p,v){return p.name+'|'+(v||'')}

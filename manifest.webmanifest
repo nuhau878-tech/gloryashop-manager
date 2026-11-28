@@ -1,0 +1,11 @@
+{
+  "name": "GLORYA'SHOP MANAGER",
+  "short_name": "GLORYA'SHOP",
+  "description": "Pembukuan penjualan dan pertanian",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6e9",
+  "theme_color": "#205b2b",
+  "icons": []
+}

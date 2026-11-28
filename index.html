@@ -303,7 +303,7 @@ function money(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
 function today(){return new Date().toISOString().slice(0,10)}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.classList.toggle('home-view',id==='home');document.getElementById('headerSub').textContent=id==='home'?'Manajemen Usaha dan Pertanian Dieng':id==='farmHome'?'Pembukuan Pertanian':id==='salesHome'?'Pembukuan Penjualan':id==='ledger'?'Pembukuan / Keuangan Penjualan':id==='farmFinance'?'Keuangan Pertanian':document.querySelector('#'+id+' h2')?.textContent||"GLORYA'SHOP MANAGER";renderAll()}
 function goHome(){show('home')}
-function openBusiness(which){show(which==='sales'?'salesHome':'farmHome')}
+function openBusiness(which){show(which==='sales'?'salesHome':'farmFinance')}
 function key(p,v){return p.name+'|'+(v||'')}
 function getProduct(name){return db.products.find(p=>p.name===name)}
 function stock(p,v){return Number(p.stocks[v||'']||0)}

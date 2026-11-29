@@ -1,11 +1,34 @@
 {
+  "id": "/gloryashop-manager/",
   "name": "GLORYA'SHOP MANAGER",
   "short_name": "GLORYA'SHOP",
-  "description": "Pembukuan penjualan dan pertanian",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Aplikasi manajemen penjualan, stok, keuangan, dan pertanian GLORYA'SHOP.",
+  "lang": "id-ID",
+  "start_url": "/gloryashop-manager/",
+  "scope": "/gloryashop-manager/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f8f6e9",
-  "theme_color": "#205b2b",
-  "icons": []
+  "theme_color": "#12652f",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/gloryashop-manager/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gloryashop-manager/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gloryashop-manager/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

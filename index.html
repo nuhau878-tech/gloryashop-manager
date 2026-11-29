@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12652f"><title>GLORYA'SHOP MANAGER</title>
+<meta name="theme-color" content="#12652f">
+<meta name="theme-color" content="#12652f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GLORYA'SHOP">
+<link rel="manifest" href="/gloryashop-manager/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/gloryashop-manager/icon-192.png">
+<link rel="apple-touch-icon" href="/gloryashop-manager/icon-192.png">
+<title>GLORYA'SHOP MANAGER</title>
 <style>
 :root{--g:#205b2b;--g2:#348b36;--pale:#edf2df;--blue:#205b2b;--gold:#f5b323;--cream:#f8f6e9;--bg:#f8f6e9;--ink:#1b2d1d;--muted:#66735f;--line:#e2e4d4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}header{background:linear-gradient(120deg,#174a24,#286b2f);color:white;padding:12px 16px 14px}header .brand{font-weight:800;letter-spacing:.4px;font-size:17px}.brandrow{display:flex;align-items:center;gap:10px}.brandlogo{width:46px;height:46px;object-fit:contain;background:#f8f6e9;border-radius:50%;padding:3px}header small{display:block;opacity:.9;margin-top:4px}.wrap{max-width:900px;margin:auto;padding:14px}.screen{display:none}.screen.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #173b1910}.hero{text-align:center;padding:22px 14px;background:linear-gradient(180deg,#fffdf4,#f8f6e9);border-color:#e8e3cd}.hero h1{color:var(--g);margin:8px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{padding:18px 12px;border-radius:18px;background:linear-gradient(145deg,#205b2b,#0f4b2e);border:1px solid #1b5a2d;color:white;text-align:left;cursor:pointer;box-shadow:0 5px 14px #173b1920}.choice b{display:block;font-size:16px;margin:8px 0;color:white}.choice small{color:#e5f0df}.choice .emoji{font-size:34px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#fffef8;border:1px solid #e3e3d3;border-radius:14px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 2px 7px #173b190a}.tile .emoji{font-size:26px}.tile b{display:block;margin:5px 0}.tile small,.muted{color:var(--muted)}button{border:0;border-radius:11px;padding:10px 13px;background:var(--g);color:white;font-weight:650;cursor:pointer}button.secondary{background:#edf4ee;color:var(--g);border:1px solid #cfe1d1}button.blue{background:var(--blue)}button.danger{background:#b93434}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h2{font-size:21px;margin:8px 0;color:var(--g)}h3{font-size:16px;margin:4px 0 10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f1f8f0;padding:12px;border-radius:12px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:18px;color:var(--g)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8cd;border-radius:10px;background:white;font:inherit}textarea{min-height:70px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{background:#eaf5e8;color:#244a2d}.tablewrap{overflow:auto}.pill{display:inline-block;border-radius:99px;padding:4px 8px;background:#eaf5e8;color:var(--g);font-size:12px}.nav{display:flex;gap:7px;overflow:auto;padding:8px 0}.nav button{white-space:nowrap;background:#e8f1e9;color:#225c31}.nav button.sel{background:var(--g);color:white}.product{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.product .pic{font-size:27px;width:42px;text-align:center}.product .info{flex:1}.product small{display:block;color:var(--muted)}.hidden{display:none!important}.notice{background:#eff7ef;border-radius:12px;padding:12px;color:#315c39;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.section{margin-top:14px}.right{margin-left:auto}.foot{color:var(--muted);font-size:12px;text-align:center;padding:18px}.back{background:transparent;color:white;padding:0 10px 0 0;font-size:18px}.dangertext{color:#b93434}.good{color:var(--g)}
@@ -522,4 +531,14 @@ function refreshSalesDashboard(){
 }
 
 ['saleDate','ledDate','capDate','harDate','harSaleDate'].forEach(id=>document.getElementById(id).value=today());renderAll();refreshSalesDashboard();
-</script></body></html>
+</script>
+<script>
+// GLORYA'SHOP MANAGER PWA: register service worker on the GitHub Pages project path.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/gloryashop-manager/sw.js', { scope: '/gloryashop-manager/' })
+      .catch(function (error) { console.warn('PWA service worker registration failed:', error); });
+  });
+}
+</script>
+</body></html>

@@ -138,6 +138,21 @@ body.home-view header{display:none}
 .catalog-bottom{position:fixed;z-index:22;bottom:0;left:0;right:0;background:#fff;border:1px solid #d5e5d8;border-radius:18px 18px 0 0;padding:7px 3px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,1fr);box-shadow:0 -4px 14px #173b1918}.catalog-bottom button{background:transparent;color:#183b26;padding:5px 1px;border-radius:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}.catalog-bottom button span{font-size:21px}.catalog-bottom button.active{background:#07802d;color:white}
 @media(max-width:390px){.catalog-grid{gap:6px}.catalog-art{height:78px;font-size:43px}.catalog-card{padding:5px;border-radius:14px}.catalog-card strong{font-size:11px;min-height:29px}.catalog-card button{font-size:10px}.catalog-tools{grid-template-columns:minmax(0,1fr) 112px}.catalog-heading h2{font-size:21px}}
 
+
+/* Navigasi universal lintas halaman */
+#screenToolbar{display:none;position:sticky;top:0;z-index:30;align-items:center;gap:9px;
+  margin:0 -10px 10px;padding:9px 12px;background:#fffdf4;border-bottom:1px solid #d9e5d8;
+  box-shadow:0 3px 10px #173b1910}
+#screenToolbar.visible{display:flex}
+#screenToolbar .toolbar-back{flex:0 0 42px;width:42px;height:42px;padding:0;border-radius:13px;
+  background:#e8f2e7;color:#205b2b;font-size:25px;line-height:1}
+#screenToolbar .toolbar-title{flex:1;min-width:0;font-weight:850;color:#205b2b;font-size:15px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#screenToolbar select{width:auto;max-width:48%;min-width:112px;padding:9px 8px;border-radius:12px;
+  border:1px solid #cbdccf;background:#f7fff7;color:#205b2b;font-size:12px;font-weight:700}
+.screen.active{padding-bottom:max(100px,env(safe-area-inset-bottom))}
+@media(max-width:380px){#screenToolbar{gap:6px;padding:8px}#screenToolbar .toolbar-title{font-size:13px}
+#screenToolbar select{max-width:45%;min-width:100px;font-size:11px}}
 </style>
 <style>
 .farm-finance-screen{background:#f6fbf5;padding-bottom:88px}.farm-finance-banner{padding:18px 18px 24px;color:white;background:linear-gradient(120deg,#064d27,#087b3c 55%,#064b30);text-align:center;border-radius:0 0 22px 22px}.farm-finance-brand{font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center}.farm-finance-title{font-size:25px;font-weight:850;margin-top:8px}.farm-finance-banner small{font-size:13px;opacity:.9}.farm-finance-content{padding:12px;max-width:1100px;margin:auto}.farm-period{display:flex;align-items:center;gap:12px;padding:8px 4px}.farm-period label{font-weight:700}.farm-period select{max-width:210px}.farm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 14px}.farm-kpi{border-radius:16px;padding:12px 8px;text-align:center;border:1px solid #dbe8dc;box-shadow:0 2px 5px #00000010;display:flex;flex-direction:column;gap:4px}.farm-kpi span{font-size:24px}.farm-kpi small{font-weight:650;color:#405447}.farm-kpi b{font-size:clamp(13px,2.5vw,19px);overflow-wrap:anywhere}.farm-kpi.income{background:#e8f9e7;color:#11612a}.farm-kpi.expense{background:#ffeded;color:#b51e1e}.farm-kpi.profit{background:#e8f3ff;color:#1555a5}.farm-kpi.balance{background:#f5eaff;color:#59239b}.farm-category-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.farm-category{border-radius:20px;padding:12px;border:1px solid #dce7df;background:white;box-shadow:0 2px 7px #0000000b}.farm-category h3{margin:0 0 10px;padding:9px;border-radius:12px;font-size:18px}.expense-cat h3{background:#ffe5e5;color:#a51c1c}.income-cat h3{background:#e2f9df;color:#125c23}.farm-category button{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid #e4e9e2;border-radius:12px;padding:10px;margin:6px 0;color:#1c3021;font-weight:650;box-shadow:0 1px 3px #00000008}.farm-category button span{font-size:22px;width:28px}.farm-category button b{margin-left:auto;font-size:22px}.farm-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.farm-shortcuts button{padding:12px 7px;border-radius:13px;border:1px solid #d8e6d9;background:#eff9e9;color:#174e27;font-weight:700}.farm-txn-form{margin:12px 0;border:1px solid #b8d8bc}.farm-history{margin:12px 0}.farm-history .topline input{max-width:180px}.farm-chart-legend{display:flex;justify-content:center;gap:20px;font-size:13px;margin:8px}.farm-chart{height:150px;display:flex;align-items:flex-end;gap:12px;padding:12px 6px 0;border-bottom:1px solid #9fb3a3}.farm-chart-col{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;position:relative}.farm-chart-bar{width:35%;min-width:8px;border-radius:5px 5px 0 0;background:#20a33d}.farm-chart-bar.out{background:#e4443d}.farm-chart-label{position:absolute;bottom:-20px;font-size:10px;white-space:nowrap}.farm-finance-bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-around;gap:2px;background:#fff;border-top:1px solid #cbdccd;padding:7px 2px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #00000010}.farm-finance-bottom button{border:0;background:transparent;color:#153b24;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 3px;font-weight:700}.farm-finance-bottom button small{font-size:10px}.farm-finance-bottom button.active{background:#13852b;color:white;border-radius:12px;padding-left:10px;padding-right:10px}@media(max-width:650px){.farm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.farm-category-columns{grid-template-columns:1fr}.farm-shortcuts{grid-template-columns:1fr 1fr}.farm-shortcuts button:last-child{grid-column:1/-1}.farm-history .topline{align-items:flex-start;flex-direction:column}.farm-history .topline input{max-width:100%;width:100%}}
@@ -219,6 +234,13 @@ body.home-view header{display:none}
 #ledger .finance-bottom-nav button.active{background:linear-gradient(145deg,#20a900,#00631e);color:#fff}
 @media(max-width:680px){#ledger .finance-content{padding:9px 9px 16px}#ledger .finance-banner{min-height:125px;padding:12px 10px 17px}#ledger .finance-brand{gap:7px}#ledger .finance-brand .ficon{font-size:32px}#ledger .finance-brand .back{font-size:25px;padding:3px 5px}#ledger .finance-filters{gap:7px;padding:9px 7px}#ledger .finance-filter-item{display:block}#ledger .finance-filter-item label{display:block;margin-bottom:5px;font-size:12px}#ledger .finance-filter-item select{font-size:11px;padding:8px 5px}#ledger .finance-kpis{gap:6px}#ledger .finance-kpi{min-height:102px;padding:8px 4px;border-radius:16px}#ledger .finance-kpi .ico{font-size:27px}#ledger .finance-kpi small{font-size:11px}#ledger .finance-kpi b{font-size:clamp(11px,3vw,15px)}#ledger .finance-actions{gap:5px}#ledger .finance-action{min-height:104px;padding:7px 2px;border-radius:14px;gap:5px}#ledger .finance-action .ico{width:43px;height:43px;font-size:26px}#ledger .finance-action b{font-size:9px}#ledger .finance-history{padding:9px}#ledger .finance-history-head{align-items:center;gap:7px}#ledger .finance-history-head h3{font-size:15px}#ledger .history-icon{width:35px;height:35px;font-size:20px}#ledger .finance-history-head input{max-width:48%;font-size:11px;padding:8px}#ledger .finance-bottom{grid-template-columns:1fr;gap:9px}#ledger .finance-summary,#ledger .finance-chart{padding:11px}#ledger .finance-bottom-nav button{font-size:8px}#ledger .finance-bottom-nav button span{font-size:19px}}
 
+
+/* Navigasi universal: tombol kembali di header dan menu utama selalu tersedia. */
+.home-bottom-nav{position:fixed;z-index:100;bottom:0;left:0;right:0;padding-bottom:calc(8px + env(safe-area-inset-bottom));}
+.screen{padding-bottom:96px;}
+header .back{cursor:pointer;touch-action:manipulation;}
+.home-bottom-nav button{min-height:48px;touch-action:manipulation;}
+@media(min-width:650px){.home-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,900px);}}
 </style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
@@ -265,13 +287,6 @@ body.home-view header{display:none}
  <div class="home-section-title"><span>Laporan &amp; Pengelolaan</span></div>
  <button class="home-report" onclick="show('autofinance')"><span class="report-icon">▤</span><span><b>Laporan Usaha</b><small>Rekap keuangan, modal, dan hasil panen</small></span><span class="chev">›</span></button>
  <div style="height:8px"></div>
- <nav class="home-bottom-nav" aria-label="Navigasi utama">
-  <button class="active" onclick="goHome()"><span class="nav-ico">⌂</span>Beranda</button>
-  <button onclick="show('stock')"><span class="nav-ico">▣</span>Stok</button>
-  <button onclick="show('sales')"><span class="nav-ico">⊕</span>Transaksi</button>
-  <button onclick="show('autofinance')"><span class="nav-ico">▥</span>Laporan</button>
-  <button onclick="show('settings')"><span class="nav-ico">⚙</span>Pengaturan</button>
- </nav>
 </section>
 <section id="salesHome" class="screen"><div class="sales-catalog">
 <div class="catalog-banner"><div class="catalog-brand"><button class="back" onclick="goHome()" aria-label="Kembali">‹</button><span class="mount">🏔️🌿</span><strong>GLORYA’SHOP MANAGER</strong><span style="margin-left:auto;font-size:22px">♧</span></div><div class="catalog-heading"><span class="symbol">▤</span><div><h2>Penjualan Produk</h2><small>Pilih produk, tentukan varian, dan catat penjualan</small></div></div></div>
@@ -382,6 +397,13 @@ body.home-view header{display:none}
 </section>
 <section id="newProduct" class="screen"><div class="topline"><h2>Tambah Produk Baru</h2><button class="secondary" onclick="show('sales')">Kembali</button></div><div class="notice">Satu formulir dan satu database bersama untuk Penjualan Produk dan Stok Gudang.</div><div class="card"><div class="formgrid"><div><label>Nama produk</label><input id="newName"></div><div><label>Satuan</label><select id="newUnit"><option>kg</option><option>pcs</option></select></div><div><label>Varian (opsional)</label><input id="newVariants" placeholder="Pisahkan dengan koma"></div><div><label>Stok awal</label><input type="number" id="newStock" min="0"></div><div><label>Catatan</label><input id="newNote"></div></div><button class="section" onclick="saveNewProduct()">Simpan Produk</button></div></section>
 <section id="settings" class="screen"><div class="topline"><h2>Pengaturan Aplikasi</h2><button class="secondary" onclick="goHome()">Beranda</button></div><div class="card"><h3>Database &amp; Cadangan</h3><p class="muted">Simpan salinan data GLORYA'SHOP ke perangkat ini. File cadangan berisi catatan pembukuan dan stok yang tersimpan di browser.</p><button onclick="downloadBackup()">Unduh Cadangan Data</button></div><div class="card"><h3>Tentang Aplikasi</h3><p>GLORYA'SHOP MANAGER</p><small class="muted">Prototype offline-first · Data tersimpan di perangkat/browser ini.</small></div></section>
+ <nav class="home-bottom-nav" id="globalBottomNav" aria-label="Navigasi utama">
+  <button data-nav="home" class="active" onclick="goHome()"><span class="nav-ico">⌂</span>Beranda</button>
+  <button data-nav="stock" onclick="show('stock')"><span class="nav-ico">▣</span>Stok</button>
+  <button data-nav="sales" onclick="show('salesHome')"><span class="nav-ico">⊕</span>Transaksi</button>
+  <button data-nav="reports" onclick="show('autofinance')"><span class="nav-ico">▥</span>Laporan</button>
+  <button data-nav="settings" onclick="show('settings')"><span class="nav-ico">⚙</span>Pengaturan</button>
+ </nav>
 </div><div class="foot">GLORYA'SHOP MANAGER · Prototype offline-first · Data tersimpan di perangkat/browser ini</div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -417,8 +439,35 @@ window.addEventListener('online',()=>{if(cloudDocRef){cloudStatus('Internet ters
 window.addEventListener('offline',()=>cloudStatus('Offline · perubahan disimpan di perangkat'));
 function money(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
 function today(){return new Date().toISOString().slice(0,10)}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.classList.toggle('home-view',id==='home');document.getElementById('headerSub').textContent=id==='home'?'Manajemen Usaha dan Pertanian Dieng':id==='farmHome'?'Pembukuan Pertanian':id==='salesHome'?'Pembukuan Penjualan':id==='ledger'?'Pembukuan / Keuangan Penjualan':id==='farmFinance'?'Keuangan Pertanian':document.querySelector('#'+id+' h2')?.textContent||"GLORYA'SHOP MANAGER";renderAll();if(id==='salesHome')refreshSalesDashboard()}
-function goHome(){show('home')}
+let screenHistory=[];
+function show(id, options={}){
+ const target=document.getElementById(id);
+ if(!target)return;
+ const current=document.querySelector('.screen.active')?.id;
+ if(current && current!==id && options.push!==false){
+  screenHistory.push(current);
+  if(screenHistory.length>60)screenHistory.shift();
+ }
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ target.classList.add('active');
+ document.body.classList.toggle('home-view',id==='home');
+ const sub=document.getElementById('headerSub');
+ if(sub)sub.textContent=id==='home'?'Manajemen Usaha dan Pertanian Dieng':id==='farmHome'?'Pembukuan Pertanian':id==='salesHome'?'Pembukuan Penjualan':id==='ledger'?'Pembukuan / Keuangan Penjualan':id==='farmFinance'?'Keuangan Pertanian':target.querySelector('h2')?.textContent||"GLORYA'SHOP MANAGER";
+ updateGlobalNavigation(id);
+ updateScreenToolbar(id);
+ renderAll();
+ if(id==='salesHome')refreshSalesDashboard();
+}
+function goBack(){
+ let previous=screenHistory.pop();
+ while(previous && !document.getElementById(previous))previous=screenHistory.pop();
+ show(previous||'home',{push:false});
+}
+function goHome(){screenHistory=[];show('home',{push:false})}
+function updateGlobalNavigation(id){
+ const active=id==='home'?'home':(['stock','stockHistory','newProduct'].includes(id)?'stock':(['salesHome','sales','ledger','debts','capital','harvest','farmHome','farmFinance'].includes(id)?'sales':(['settings'].includes(id)?'settings':'reports')));
+ document.querySelectorAll('#globalBottomNav [data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===active));
+}
 function openBusiness(which){show(which==='sales'?'salesHome':'farmFinance')}
 function key(p,v){return p.name+'|'+(v||'')}
 function getProduct(name){return db.products.find(p=>p.name===name)}
@@ -531,6 +580,59 @@ function refreshSalesDashboard(){
 }
 
 ['saleDate','ledDate','capDate','harDate','harSaleDate'].forEach(id=>document.getElementById(id).value=today());renderAll();refreshSalesDashboard();
+</script>
+
+<script>
+// Navigasi universal GLORYA'SHOP: kembali, pintasan halaman, dan menu bawah.
+function screenLabel(id){
+  const labels={home:'Beranda',salesHome:'Penjualan Online',farmHome:'Dashboard Pertanian',
+    sales:'Input Penjualan',stock:'Stok Gudang',stockHistory:'Riwayat Stok',ledger:'Keuangan Penjualan',
+    debts:'Utang Piutang',capital:'Modal Usaha',harvest:'Hasil Panen',autofinance:'Laporan Pertanian',
+    farmFinance:'Keuangan Pertanian',newProduct:'Tambah Produk',settings:'Pengaturan'};
+  return labels[id]||'GLORYA\'SHOP MANAGER';
+}
+function updateScreenToolbar(id){
+  const bar=document.getElementById('screenToolbar');
+  if(!bar)return;
+  bar.classList.toggle('visible',id!=='home');
+  const title=bar.querySelector('.toolbar-title');
+  const picker=bar.querySelector('select');
+  if(title)title.textContent=screenLabel(id);
+  if(picker)picker.value=id;
+}
+function installScreenToolbar(){
+  const wrap=document.querySelector('.wrap');
+  if(!wrap||document.getElementById('screenToolbar'))return;
+  const options=[['home','Beranda'],['stock','Stok Gudang'],['salesHome','Penjualan Online'],
+    ['sales','Input Penjualan'],['ledger','Keuangan Penjualan'],['debts','Utang Piutang'],
+    ['farmHome','Dashboard Pertanian'],['farmFinance','Keuangan Pertanian'],
+    ['harvest','Hasil Panen'],['capital','Modal Usaha'],['autofinance','Laporan Pertanian'],
+    ['stockHistory','Riwayat Stok'],['newProduct','Tambah Produk'],['settings','Pengaturan']];
+  const html='<div id="screenToolbar" role="navigation" aria-label="Navigasi halaman">'+
+    '<button type="button" class="toolbar-back" aria-label="Kembali" title="Kembali">‹</button>'+
+    '<div class="toolbar-title">GLORYA\'SHOP MANAGER</div>'+
+    '<select aria-label="Pindah halaman">'+options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></div>';
+  wrap.insertAdjacentHTML('afterbegin',html);
+  const bar=document.getElementById('screenToolbar');
+  bar.querySelector('.toolbar-back').addEventListener('click',goBack);
+  bar.querySelector('select').addEventListener('change',function(){if(this.value)show(this.value);});
+  document.querySelectorAll('button.back').forEach(function(btn){btn.onclick=goBack;});
+  const active=document.querySelector('.screen.active');
+  updateScreenToolbar(active?active.id:'home');
+  updateGlobalNavigation(active?active.id:'home');
+}
+document.addEventListener('DOMContentLoaded',installScreenToolbar);
+function updateGlobalNavigation(id){
+  const sales=['salesHome','sales','ledger','debts'];
+  const farm=['farmHome','farmFinance','harvest','capital','autofinance'];
+  const stock=['stock','stockHistory','newProduct'];
+  const active=id==='home'?'home':stock.includes(id)?'stock':sales.includes(id)?'sales':
+    id==='settings'?'settings':farm.includes(id)?'reports':'reports';
+  document.querySelectorAll('#globalBottomNav [data-nav]').forEach(function(b){
+    b.classList.toggle('active',b.dataset.nav===active);
+  });
+}
+window.addEventListener('popstate',function(){goBack();});
 </script>
 <script>
 // GLORYA'SHOP MANAGER PWA: register service worker on the GitHub Pages project path.

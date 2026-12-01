@@ -156,6 +156,9 @@ body.home-view header{display:none}
 
 /* Beranda: sembunyikan sidebar pintasan kiri saja. Sidebar tetap aktif di halaman lain. */
 body.home-view #globalBottomNav{display:none!important}
+body:has(#home.screen.active) #globalBottomNav{display:none!important}
+body:has(#home.screen.active) #appMenuToggle{display:none!important}
+body:has(#home.screen.active) #appSidebarScrim{display:none!important}
 body.home-view #appMenuToggle{display:none!important}
 body.home-view #appSidebarScrim{display:none!important}
 @media(min-width:701px){
@@ -165,6 +168,19 @@ body.home-view #appSidebarScrim{display:none!important}
 @media(max-width:700px){
  body.home-view #home.screen.active{padding-top:0!important}
 }
+
+/* GLORYA'SHOP: Beranda bersih tanpa sidebar; sidebar hanya untuk halaman fitur. */
+body.home-view #globalBottomNav,
+body.home-view #appMenuToggle,
+body.home-view #appSidebarScrim{display:none!important}
+body.home-view .wrap{margin-left:0!important;margin-right:auto!important;max-width:100%!important;width:100%!important}
+body.home-view header,body.home-view .foot{margin-left:0!important}
+
+/* Warna sidebar: menu biasa putih, menu aktif emas. */
+.app-sidebar-links button{color:#ffffff!important}
+.app-sidebar-links button .nav-ico{filter:grayscale(1) brightness(0) invert(1);transition:filter .15s ease}
+.app-sidebar-links button.active{color:#ffd04a!important;background:#2d783b!important}
+.app-sidebar-links button.active .nav-ico{filter:sepia(1) saturate(5) hue-rotate(5deg) brightness(1.08)}
 </style>
 <style>
 .farm-finance-screen{background:#f6fbf5;padding-bottom:18px}.farm-finance-banner{padding:18px 18px 24px;color:white;background:linear-gradient(120deg,#064d27,#087b3c 55%,#064b30);text-align:center;border-radius:0 0 22px 22px}.farm-finance-brand{font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center}.farm-finance-title{font-size:25px;font-weight:850;margin-top:8px}.farm-finance-banner small{font-size:13px;opacity:.9}.farm-finance-content{padding:12px;max-width:1100px;margin:auto}.farm-period{display:flex;align-items:center;gap:12px;padding:8px 4px}.farm-period label{font-weight:700}.farm-period select{max-width:210px}.farm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 14px}.farm-kpi{border-radius:16px;padding:12px 8px;text-align:center;border:1px solid #dbe8dc;box-shadow:0 2px 5px #00000010;display:flex;flex-direction:column;gap:4px}.farm-kpi span{font-size:24px}.farm-kpi small{font-weight:650;color:#405447}.farm-kpi b{font-size:clamp(13px,2.5vw,19px);overflow-wrap:anywhere}.farm-kpi.income{background:#e8f9e7;color:#11612a}.farm-kpi.expense{background:#ffeded;color:#b51e1e}.farm-kpi.profit{background:#e8f3ff;color:#1555a5}.farm-kpi.balance{background:#f5eaff;color:#59239b}.farm-category-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.farm-category{border-radius:20px;padding:12px;border:1px solid #dce7df;background:white;box-shadow:0 2px 7px #0000000b}.farm-category h3{margin:0 0 10px;padding:9px;border-radius:12px;font-size:18px}.expense-cat h3{background:#ffe5e5;color:#a51c1c}.income-cat h3{background:#e2f9df;color:#125c23}.farm-category button{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid #e4e9e2;border-radius:12px;padding:10px;margin:6px 0;color:#1c3021;font-weight:650;box-shadow:0 1px 3px #00000008}.farm-category button span{font-size:22px;width:28px}.farm-category button b{margin-left:auto;font-size:22px}.farm-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.farm-shortcuts button{padding:12px 7px;border-radius:13px;border:1px solid #d8e6d9;background:#eff9e9;color:#174e27;font-weight:700}.farm-txn-form{margin:12px 0;border:1px solid #b8d8bc}.farm-history{margin:12px 0}.farm-history .topline input{max-width:180px}.farm-chart-legend{display:flex;justify-content:center;gap:20px;font-size:13px;margin:8px}.farm-chart{height:150px;display:flex;align-items:flex-end;gap:12px;padding:12px 6px 0;border-bottom:1px solid #9fb3a3}.farm-chart-col{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;position:relative}.farm-chart-bar{width:35%;min-width:8px;border-radius:5px 5px 0 0;background:#20a33d}.farm-chart-bar.out{background:#e4443d}.farm-chart-label{position:absolute;bottom:-20px;font-size:10px;white-space:nowrap}.farm-finance-bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-around;gap:2px;background:#fff;border-top:1px solid #cbdccd;padding:7px 2px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #00000010}.farm-finance-bottom button{border:0;background:transparent;color:#153b24;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 3px;font-weight:700}.farm-finance-bottom button small{font-size:10px}.farm-finance-bottom button.active{background:#13852b;color:white;border-radius:12px;padding-left:10px;padding-right:10px}@media(max-width:650px){.farm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.farm-category-columns{grid-template-columns:1fr}.farm-shortcuts{grid-template-columns:1fr 1fr}.farm-shortcuts button:last-child{grid-column:1/-1}.farm-history .topline{align-items:flex-start;flex-direction:column}.farm-history .topline input{max-width:100%;width:100%}}
@@ -258,7 +274,7 @@ body.home-view{padding-bottom:0}
 body.home-view #globalBottomNav{display:none!important}
 
 /* Sidebar navigasi utama GLORYA'SHOP */
-body.home-view #globalBottomNav{display:flex!important}
+
 .app-sidebar{position:fixed!important;z-index:1000!important;top:0;bottom:0;left:0;width:224px;background:linear-gradient(180deg,#174f29,#0e3f25);padding:22px 14px;display:flex!important;flex-direction:column;gap:28px;box-shadow:4px 0 18px #102b1728}
 .app-sidebar-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px;border-bottom:1px solid #ffffff30;color:#fff}
 .app-sidebar-brand>span{font-size:31px}.app-sidebar-brand b{display:block;font-size:15px;letter-spacing:.4px}.app-sidebar-brand small{display:block;color:#dcebd8;font-size:10px;letter-spacing:2px;margin-top:2px}
@@ -267,7 +283,7 @@ body.home-view #globalBottomNav{display:flex!important}
 .app-menu-toggle{display:none;position:fixed;z-index:1002;top:12px;left:12px;width:44px;height:44px;padding:0;border-radius:12px;background:#174f29;color:#fff;font-size:23px;box-shadow:0 3px 12px #0003}
 .app-sidebar-scrim{display:none}
 @media(min-width:701px){body .wrap{margin-left:224px;margin-right:0;max-width:calc(100% - 224px);width:calc(100% - 224px)}body header,body .foot{margin-left:224px}}
-@media(max-width:700px){.app-sidebar{width:min(82vw,285px);transform:translateX(-110%);transition:transform .22s ease;box-shadow:8px 0 28px #0004}body.sidebar-open .app-sidebar{transform:translateX(0)}.app-menu-toggle{display:block}.app-sidebar-scrim{display:none;position:fixed;inset:0;z-index:999;background:#07170dcc;border:0;border-radius:0;padding:0}body.sidebar-open .app-sidebar-scrim{display:block}body.home-view #globalBottomNav{display:flex!important}#home.screen.active{padding-top:54px}}
+@media(max-width:700px){.app-sidebar{width:min(82vw,285px);transform:translateX(-110%);transition:transform .22s ease;box-shadow:8px 0 28px #0004}body.sidebar-open .app-sidebar{transform:translateX(0)}.app-menu-toggle{display:block}.app-sidebar-scrim{display:none;position:fixed;inset:0;z-index:999;background:#07170dcc;border:0;border-radius:0;padding:0}body.sidebar-open .app-sidebar-scrim{display:block}#home.screen.active{padding-top:0!important}}
 </style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
@@ -713,5 +729,16 @@ if ('serviceWorker' in navigator) {
       .catch(function (error) { console.warn('PWA service worker registration failed:', error); });
   });
 }
+</script>
+<script>
+/* Pastikan sidebar tidak tampil pada Beranda sejak pemuatan pertama. */
+(function(){
+ const applyHomeState=()=>{
+  const home=document.getElementById('home');
+  document.body.classList.toggle('home-view',!!home&&home.classList.contains('active'));
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyHomeState,{once:true});
+ else applyHomeState();
+})();
 </script>
 </body></html>

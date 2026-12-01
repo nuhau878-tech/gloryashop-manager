@@ -633,6 +633,23 @@ body.home-view .app-menu-toggle{display:flex!important}
 }
 
 </style>
+<style>
+
+/* GLORYA'SHOP: hilangkan seluruh navigasi ikon di bagian bawah pada semua halaman.
+   Navigasi utama sekarang hanya melalui sidebar. */
+.home-bottom-nav,
+.catalog-bottom,
+.finance-bottom-nav,
+.debt-bottom,
+.harvest-bottom {
+ display:none!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+.screen{padding-bottom:24px!important}
+body{padding-bottom:0!important}
+
+</style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
  <div style="width:min(100%,390px);background:#fffdf4;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px #0003">

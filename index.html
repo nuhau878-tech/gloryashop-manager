@@ -285,6 +285,21 @@ body.home-view #globalBottomNav{display:none!important}
 @media(min-width:701px){body .wrap{margin-left:224px;margin-right:0;max-width:calc(100% - 224px);width:calc(100% - 224px)}body header,body .foot{margin-left:224px}}
 @media(max-width:700px){.app-sidebar{width:min(82vw,285px);transform:translateX(-110%);transition:transform .22s ease;box-shadow:8px 0 28px #0004}body.sidebar-open .app-sidebar{transform:translateX(0)}.app-menu-toggle{display:block}.app-sidebar-scrim{display:none;position:fixed;inset:0;z-index:999;background:#07170dcc;border:0;border-radius:0;padding:0}body.sidebar-open .app-sidebar-scrim{display:block}#home.screen.active{padding-top:0!important}}
 </style>
+<style>
+
+/* Hilangkan dua lapisan header/branding pada seluruh halaman aplikasi. */
+body > header,
+.catalog-banner,
+.stock-banner,
+.finance-banner,
+.debt-banner,
+.harvest-banner,
+.farm-finance-banner,
+.sales-banner{
+ display:none!important;
+}
+
+</style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
  <div style="width:min(100%,390px);background:#fffdf4;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px #0003">

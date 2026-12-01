@@ -440,11 +440,8 @@ body.home-view #globalBottomNav{display:flex!important}
  <nav class="app-sidebar" id="globalBottomNav" aria-label="Navigasi utama">
   <div class="app-sidebar-brand"><span>🌿</span><div><b>GLORYA'SHOP</b><small>MANAGER</small></div></div>
   <div class="app-sidebar-links">
-   <button data-nav="home" class="active" onclick="goHome()"><span class="nav-ico">⌂</span>Beranda</button>
-   <button data-nav="stock" onclick="show('stock')"><span class="nav-ico">▣</span>Stok</button>
-   <button data-nav="sales" onclick="show('salesHome')"><span class="nav-ico">⊕</span>Transaksi</button>
-   <button data-nav="reports" onclick="show('autofinance')"><span class="nav-ico">▥</span>Laporan</button>
-   <button data-nav="settings" onclick="show('settings')"><span class="nav-ico">⚙</span>Pengaturan</button>
+   <button data-nav="businessSales" class="active" onclick="show('salesHub')"><span class="nav-ico">🛍️</span>Jualan Online</button>
+   <button data-nav="businessFarm" onclick="show('farmHome')"><span class="nav-ico">🌱</span>Pertanian</button>
   </div>
  </nav>
 </div><div class="foot">GLORYA'SHOP MANAGER · Prototype offline-first · Data tersimpan di perangkat/browser ini</div>
@@ -530,8 +527,10 @@ function goBack(){
 }
 function goHome(){screenHistory=[];show('home',{push:false})}
 function updateGlobalNavigation(id){
- const active=id==='home'?'home':(['stock','stockHistory','newProduct'].includes(id)?'stock':(['salesHub','salesHome','sales','ledger','debts','capital'].includes(id)?'sales':(['settings'].includes(id)?'settings':'reports')));
+ const farmScreens=['farmHome','farmFinance','harvest','capital'];
+ const active=farmScreens.includes(id)?'businessFarm':'businessSales';
  document.querySelectorAll('#globalBottomNav [data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===active));
+ document.body.classList.remove('sidebar-open');
 }
 function openBusiness(which){show(which==='sales'?'salesHub':'farmHome')}
 function key(p,v){return p.name+'|'+(v||'')}

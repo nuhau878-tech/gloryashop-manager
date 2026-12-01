@@ -789,6 +789,7 @@ let screenHistory=[];
 function show(id, options={}){
  const target=document.getElementById(id);
  if(!target)return;
+ try{localStorage.setItem('gloryashop_last_screen',id)}catch(e){console.warn('Tidak dapat menyimpan halaman terakhir',e)}
  const current=document.querySelector('.screen.active')?.id;
  if(current && current!==id && options.push!==false){
   screenHistory.push(current);
@@ -1060,6 +1061,24 @@ if ('serviceWorker' in navigator) {
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncSidebarToggle,{once:true});
  else syncSidebarToggle();
  window.addEventListener('resize',syncSidebarToggle);
+})();
+</script>
+<script>
+/* Pulihkan halaman terakhir setelah refresh, tanpa mengubah data pembukuan. */
+(function(){
+ const validScreens=['home','salesHub','salesHome','sales','stock','stockHistory','newProduct',
+  'ledger','debts','capital','harvest','farmHome','farmFinance','autofinance','settings'];
+ function restoreLastScreen(){
+  let last='home';
+  try{last=localStorage.getItem('gloryashop_last_screen')||'home'}catch(e){}
+  if(!validScreens.includes(last)||!document.getElementById(last))last='home';
+  if(typeof show==='function')show(last,{push:false});
+ }
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',restoreLastScreen,{once:true});
+ }else{
+  restoreLastScreen();
+ }
 })();
 </script>
 </body></html>

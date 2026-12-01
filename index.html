@@ -241,6 +241,9 @@ body.home-view header{display:none}
 header .back{cursor:pointer;touch-action:manipulation;}
 .home-bottom-nav button{min-height:48px;touch-action:manipulation;}
 @media(min-width:650px){.home-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,900px);}}
+/* Navigasi bawah disembunyikan khusus saat halaman Beranda aktif. */
+body.home-view{padding-bottom:0}
+body.home-view #globalBottomNav{display:none!important}
 </style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">

@@ -300,6 +300,28 @@ body > header,
 }
 
 </style>
+<style>
+
+/* Sidebar interaktif ala YouTube: lebar penuh atau rail ikon. */
+@media(min-width:701px){
+ .app-menu-toggle{display:grid!important;place-items:center;position:fixed;z-index:1003;top:14px;left:236px;width:42px;height:42px;background:#174f29;color:#fff;border-radius:12px;font-size:22px;cursor:pointer}
+ .app-sidebar{width:224px!important;transition:width .22s ease,padding .22s ease;overflow:hidden}
+ body.sidebar-collapsed .app-sidebar{width:76px!important;padding:22px 9px}
+ body.sidebar-collapsed .wrap{margin-left:76px!important;max-width:calc(100% - 76px)!important;width:calc(100% - 76px)!important;transition:margin-left .22s ease,width .22s ease}
+ body.sidebar-collapsed header,body.sidebar-collapsed .foot{margin-left:76px!important}
+ body.sidebar-collapsed .app-sidebar-brand{justify-content:center;padding:4px 0 22px}
+ body.sidebar-collapsed .app-sidebar-brand>div{display:none}
+ body.sidebar-collapsed .app-sidebar-links button{justify-content:center;padding:10px 4px;gap:0;font-size:0}
+ body.sidebar-collapsed .app-sidebar-links button .nav-ico{font-size:22px;width:100%}
+ body.sidebar-collapsed .app-menu-toggle{left:84px}
+ body.home-view .app-menu-toggle{display:none!important}
+}
+@media(max-width:700px){
+ .app-menu-toggle{display:grid!important;place-items:center}
+ body.sidebar-open .app-sidebar{transform:translateX(0)}
+}
+
+</style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
  <div style="width:min(100%,390px);background:#fffdf4;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px #0003">
@@ -717,7 +739,16 @@ function installScreenToolbar(){
   updateGlobalNavigation(active?active.id:'home');
 }
 document.addEventListener('DOMContentLoaded',installScreenToolbar);
-function toggleAppSidebar(force){const open=typeof force==='boolean'?force:!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);}
+function toggleAppSidebar(force){
+ const mobile=window.matchMedia('(max-width:700px)').matches;
+ if(mobile){
+  const open=typeof force==='boolean'?force:!document.body.classList.contains('sidebar-open');
+  document.body.classList.toggle('sidebar-open',open);
+ }else{
+  const collapsed=typeof force==='boolean'?!force:!document.body.classList.contains('sidebar-collapsed');
+  document.body.classList.toggle('sidebar-collapsed',collapsed);
+ }
+}
 function updateGlobalNavigation(id){
   const sales=['salesHome','sales','ledger','debts'];
   const farm=['farmHome','farmFinance','harvest','capital','autofinance'];

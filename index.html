@@ -563,6 +563,42 @@ body.home-view #appMenuToggle{display:none!important}
 }
 
 </style>
+<style>
+
+/* Sidebar bertingkat: semua fitur usaha dikelompokkan di satu navigasi. */
+.app-sidebar-links{display:flex!important;flex-direction:column!important;gap:5px!important;overflow-y:auto!important}
+.app-sidebar-links button{width:100%;text-align:left!important;justify-content:flex-start!important}
+.app-sidebar-links .sidebar-home,
+.app-sidebar-links .sidebar-group{
+ min-height:43px!important;padding:10px 12px!important;border-radius:9px!important;
+ color:#242424!important;background:#fff!important;border:1px solid transparent!important;
+ font-weight:700!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+}
+.app-sidebar-links .sidebar-group{margin-top:8px!important;border-bottom:1px solid #e7e7e7!important}
+.app-sidebar-links .sidebar-group.group-active{
+ color:#a87500!important;background:#fff7df!important;border-color:#efd58b!important;
+}
+.sidebar-chevron{font-size:13px;transition:transform .18s ease}
+.sidebar-group[aria-expanded="false"] .sidebar-chevron{transform:rotate(-90deg)}
+.sidebar-submenu{display:flex;flex-direction:column;gap:3px;padding:2px 0 6px 12px}
+.sidebar-submenu[hidden]{display:none!important}
+.app-sidebar-links .sidebar-item{
+ min-height:38px!important;padding:8px 10px 8px 14px!important;border-radius:8px!important;
+ color:#262626!important;background:#fff!important;border:1px solid transparent!important;
+ font-size:13px!important;font-weight:500!important;
+}
+.app-sidebar-links .sidebar-item.active{
+ color:#a87500!important;background:#fff0bf!important;border:1px solid #e5bd50!important;
+ box-shadow:inset 3px 0 0 #d6a21b!important;font-weight:800!important;
+}
+.app-sidebar-links .sidebar-home.active{
+ color:#a87500!important;background:#fff0bf!important;border:1px solid #e5bd50!important;
+}
+body.sidebar-collapsed .app-sidebar-links .sidebar-home,
+body.sidebar-collapsed .app-sidebar-links .sidebar-group,
+body.sidebar-collapsed .app-sidebar-links .sidebar-submenu{display:none!important}
+
+</style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
  <div style="width:min(100%,390px);background:#fffdf4;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px #0003">
@@ -734,9 +770,27 @@ body.home-view #appMenuToggle{display:none!important}
  <nav class="app-sidebar" id="globalBottomNav" aria-label="Navigasi utama">
  <div class="app-sidebar-brand"><span>🌿</span><div><b>GLORYA'SHOP</b><small>MANAGER</small></div></div>
   <div class="app-sidebar-links">
-   <button data-nav="home" onclick="show('home')">Beranda</button>
-   <button data-nav="businessSales" class="active" onclick="show('salesHub')">Penjualan Online</button>
-   <button data-nav="businessFarm" onclick="show('farmHome')">Pertanian</button>
+   <button class="sidebar-home" data-nav="home" onclick="show('home')">Beranda</button>
+
+   <button class="sidebar-group" type="button" data-group="sales" aria-expanded="true" onclick="toggleSidebarGroup('sales')">
+    <span>Penjualan Online</span><span class="sidebar-chevron">▾</span>
+   </button>
+   <div class="sidebar-submenu" data-submenu="sales">
+    <button class="sidebar-item" data-nav="sales" onclick="show('salesHome')">Penjualan</button>
+    <button class="sidebar-item" data-nav="stock" onclick="show('stock')">Stok Gudang</button>
+    <button class="sidebar-item" data-nav="ledger" onclick="show('ledger')">Keuangan</button>
+    <button class="sidebar-item" data-nav="debts" onclick="show('debts')">Utang Piutang</button>
+    <button class="sidebar-item" data-nav="reports" onclick="show('autofinance')">Laporan Usaha</button>
+   </div>
+
+   <button class="sidebar-group" type="button" data-group="farm" aria-expanded="true" onclick="toggleSidebarGroup('farm')">
+    <span>Pertanian</span><span class="sidebar-chevron">▾</span>
+   </button>
+   <div class="sidebar-submenu" data-submenu="farm">
+    <button class="sidebar-item" data-nav="capital" onclick="show('capital')">Modal Usaha</button>
+    <button class="sidebar-item" data-nav="harvest" onclick="show('harvest')">Hasil Panen</button>
+    <button class="sidebar-item" data-nav="farmFinance" onclick="show('farmFinance')">Keuangan</button>
+   </div>
   </div>
  </nav>
 </div><div class="foot">GLORYA'SHOP MANAGER · Prototype offline-first · Data tersimpan di perangkat/browser ini</div>
@@ -822,16 +876,44 @@ function goBack(){
  restorePreviousScreen();
 }
 function goHome(){screenHistory=[];show('home',{push:false})}
+function toggleSidebarGroup(group){
+ const panel=document.querySelector('[data-submenu="'+group+'"]');
+ const heading=document.querySelector('[data-group="'+group+'"]');
+ if(!panel||!heading)return;
+ const expanded=heading.getAttribute('aria-expanded')==='true';
+ heading.setAttribute('aria-expanded',expanded?'false':'true');
+ panel.hidden=expanded;
+ try{localStorage.setItem('gloryashop_sidebar_'+group,expanded?'closed':'open')}catch(e){}
+}
+function syncSidebarGroups(id){
+ const salesScreens=['salesHub','salesHome','sales','stock','stockHistory','newProduct','ledger','debts'];
+ const farmScreens=['farmHome','capital','harvest','farmFinance'];
+ const activeGroup=salesScreens.includes(id)?'sales':farmScreens.includes(id)?'farm':null;
+ document.querySelectorAll('[data-group]').forEach(btn=>{
+  const group=btn.dataset.group;
+  const selected=group===activeGroup;
+  btn.classList.toggle('group-active',selected);
+  if(selected){
+   btn.setAttribute('aria-expanded','true');
+   const panel=document.querySelector('[data-submenu="'+group+'"]');
+   if(panel)panel.hidden=false;
+  }
+ });
+}
 function updateGlobalNavigation(id){
- const farmScreens=['farmHome','farmFinance','harvest','capital','autofinance'];
- const active=id==='home'?'home':(farmScreens.includes(id)?'businessFarm':'businessSales');
+ const farmScreens=['farmHome','capital','harvest','farmFinance'];
+ const salesScreens=['salesHub','salesHome','sales','stock','stockHistory','newProduct','ledger','debts'];
+ let active='home';
+ if(farmScreens.includes(id))active=({capital:'capital',harvest:'harvest',farmFinance:'farmFinance'}[id]||'farmFinance');
+ else if(salesScreens.includes(id))active=({salesHub:'sales',salesHome:'sales',sales:'sales',stock:'stock',stockHistory:'stock',newProduct:'stock',ledger:'ledger',debts:'debts'}[id]||'sales');
  document.querySelectorAll('#globalBottomNav [data-nav]').forEach(b=>{
   const selected=b.dataset.nav===active;
   b.classList.toggle('active',selected);
   b.setAttribute('aria-current',selected?'page':'false');
  });
+ syncSidebarGroups(id);
  document.body.classList.remove('sidebar-open');
- placeSidebarToggle();
+ if(typeof placeSidebarToggle==='function')placeSidebarToggle();
 }
 function openBusiness(which){show(which==='sales'?'salesHub':'farmHome')}
 function key(p,v){return p.name+'|'+(v||'')}
@@ -1079,6 +1161,24 @@ if ('serviceWorker' in navigator) {
  }else{
   restoreLastScreen();
  }
+})();
+</script>
+<script>
+(function(){
+ function initNestedSidebar(){
+  const active=document.querySelector('.screen.active')?.id||'home';
+  if(typeof syncSidebarGroups==='function')syncSidebarGroups(active);
+  ['sales','farm'].forEach(group=>{
+   const heading=document.querySelector('[data-group="'+group+'"]');
+   const panel=document.querySelector('[data-submenu="'+group+'"]');
+   if(!heading||!panel||heading.classList.contains('group-active'))return;
+   let saved='';
+   try{saved=localStorage.getItem('gloryashop_sidebar_'+group)||''}catch(e){}
+   if(saved==='closed'){heading.setAttribute('aria-expanded','false');panel.hidden=true}
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initNestedSidebar,{once:true});
+ else initNestedSidebar();
 })();
 </script>
 </body></html>

@@ -303,8 +303,19 @@ body.home-view #globalBottomNav{display:flex!important}
  <button class="home-report" onclick="show('autofinance')"><span class="report-icon">▤</span><span><b>Laporan Usaha</b><small>Rekap keuangan, modal, dan hasil panen</small></span><span class="chev">›</span></button>
  <div style="height:8px"></div>
 </section>
+<section id="salesHub" class="screen">
+<div class="topline"><h2>🛍️ Dashboard Pembukuan Penjualan</h2><button class="secondary" onclick="goHome()">Beranda</button></div>
+<div class="notice">Pilih bagian pembukuan penjualan yang ingin dibuka.</div>
+<div class="grid">
+ <div class="tile" onclick="show('salesHome')"><span class="emoji">🛒</span><b>Penjualan Produk</b><small>Catat penjualan online dan offline, lihat produk terlaris</small></div>
+ <div class="tile" onclick="show('stock')"><span class="emoji">📦</span><b>Stok Gudang</b><small>Kelola stok masuk, keluar, rusak, dan riwayat stok</small></div>
+ <div class="tile" onclick="show('ledger')"><span class="emoji">💰</span><b>Keuangan Penjualan</b><small>Catat pemasukan dan pengeluaran usaha</small></div>
+ <div class="tile" onclick="show('debts')"><span class="emoji">🔄</span><b>Utang Piutang</b><small>Kelola catatan utang, piutang, dan pembayaran</small></div>
+ <div class="tile" onclick="show('autofinance')"><span class="emoji">📊</span><b>Laporan Usaha</b><small>Lihat ringkasan dan laporan keuangan usaha</small></div>
+</div>
+</section>
 <section id="salesHome" class="screen"><div class="sales-catalog">
-<div class="catalog-banner"><div class="catalog-brand"><button class="back" onclick="goHome()" aria-label="Kembali">‹</button><span class="mount">🏔️🌿</span><strong>GLORYA’SHOP MANAGER</strong><span style="margin-left:auto;font-size:22px">♧</span></div><div class="catalog-heading"><span class="symbol">▤</span><div><h2>Penjualan Produk</h2><small>Pilih produk, tentukan varian, dan catat penjualan</small></div></div></div>
+<div class="catalog-banner"><div class="catalog-brand"><button class="back" onclick="show('salesHub')" aria-label="Kembali">‹</button><span class="mount">🏔️🌿</span><strong>GLORYA’SHOP MANAGER</strong><span style="margin-left:auto;font-size:22px">♧</span></div><div class="catalog-heading"><span class="symbol">▤</span><div><h2>Penjualan Produk</h2><small>Pilih produk, tentukan varian, dan catat penjualan</small></div></div></div>
 <div class="catalog-tools"><input id="catalogSearch" placeholder="⌕  Cari produk..." oninput="renderSalesCatalog()"><select id="catalogFilter" onchange="renderSalesCatalog()"><option value="all">Semua Produk</option><option value="variant">Produk Bervarian</option><option value="simple">Tanpa Varian</option></select></div>
 <div id="catalogProducts" class="catalog-grid"></div>
 <div class="catalog-summary"><div class="summary-box"><span class="sico">▦</span><div><small>Penjualan Hari Ini</small><b id="catalogTodayCount">0 transaksi</b></div></div><div class="summary-box"><span class="sico">▥</span><div><small>Total Item Terjual</small><b id="catalogTodayQty">0</b></div></div><div class="catalog-channel"><label><input type="radio" name="catalogChannel" value="Online" checked onchange="setCatalogChannel(this.value)"> Online</label><label><input type="radio" name="catalogChannel" value="Offline" onchange="setCatalogChannel(this.value)"> Offline</label></div></div>
@@ -486,7 +497,7 @@ function show(id, options={}){
  target.classList.add('active');
  document.body.classList.toggle('home-view',id==='home');
  const sub=document.getElementById('headerSub');
- if(sub)sub.textContent=id==='home'?'Manajemen Usaha dan Pertanian Dieng':id==='farmHome'?'Pembukuan Pertanian':id==='salesHome'?'Pembukuan Penjualan':id==='ledger'?'Pembukuan / Keuangan Penjualan':id==='farmFinance'?'Keuangan Pertanian':target.querySelector('h2')?.textContent||"GLORYA'SHOP MANAGER";
+ if(sub)sub.textContent=id==='home'?'Manajemen Usaha dan Pertanian Dieng':id==='farmHome'?'Pembukuan Pertanian':id==='salesHub'?'Pembukuan Penjualan':id==='salesHome'?'Penjualan Produk':id==='ledger'?'Pembukuan / Keuangan Penjualan':id==='farmFinance'?'Keuangan Pertanian':target.querySelector('h2')?.textContent||"GLORYA'SHOP MANAGER";
  updateGlobalNavigation(id);
  updateScreenToolbar(id);
  renderAll();
@@ -507,10 +518,10 @@ function goBack(){
 }
 function goHome(){screenHistory=[];show('home',{push:false})}
 function updateGlobalNavigation(id){
- const active=id==='home'?'home':(['stock','stockHistory','newProduct'].includes(id)?'stock':(['salesHome','sales','ledger','debts','capital','harvest','farmHome','farmFinance'].includes(id)?'sales':(['settings'].includes(id)?'settings':'reports')));
+ const active=id==='home'?'home':(['stock','stockHistory','newProduct'].includes(id)?'stock':(['salesHub','salesHome','sales','ledger','debts','capital'].includes(id)?'sales':(['settings'].includes(id)?'settings':'reports')));
  document.querySelectorAll('#globalBottomNav [data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===active));
 }
-function openBusiness(which){show(which==='sales'?'salesHome':'farmFinance')}
+function openBusiness(which){show(which==='sales'?'salesHub':'farmHome')}
 function key(p,v){return p.name+'|'+(v||'')}
 function getProduct(name){return db.products.find(p=>p.name===name)}
 function stock(p,v){return Number(p.stocks[v||'']||0)}

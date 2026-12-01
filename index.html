@@ -478,6 +478,9 @@ function show(id, options={}){
  if(current && current!==id && options.push!==false){
   screenHistory.push(current);
   if(screenHistory.length>60)screenHistory.shift();
+  // Buat satu entri riwayat browser agar tombol Back HP kembali ke layar sebelumnya,
+  // bukan langsung menutup tab/aplikasi.
+  try{history.pushState({gloryashopScreen:id},'',location.href)}catch(e){console.warn('Riwayat navigasi tidak tersedia',e)}
  }
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
  target.classList.add('active');
@@ -489,10 +492,18 @@ function show(id, options={}){
  renderAll();
  if(id==='salesHome')refreshSalesDashboard();
 }
-function goBack(){
+function restorePreviousScreen(){
  let previous=screenHistory.pop();
  while(previous && !document.getElementById(previous))previous=screenHistory.pop();
  show(previous||'home',{push:false});
+}
+function goBack(){
+ // Sinkronkan tombol Kembali di aplikasi dengan riwayat tombol Back Android/Chrome.
+ if(screenHistory.length && history.state && history.state.gloryashopScreen){
+  history.back();
+  return;
+ }
+ restorePreviousScreen();
 }
 function goHome(){screenHistory=[];show('home',{push:false})}
 function updateGlobalNavigation(id){
@@ -665,7 +676,12 @@ function updateGlobalNavigation(id){
   });
   document.body.classList.remove('sidebar-open');
 }
-window.addEventListener('popstate',function(){goBack();});
+// Tandai halaman awal aplikasi sebagai titik awal riwayat navigasi internal.
+try{history.replaceState({gloryashopScreen:document.querySelector('.screen.active')?.id||'home'},'',location.href)}catch(e){}
+window.addEventListener('popstate',function(){
+ // Event ini terjadi saat tombol Back perangkat/Chrome ditekan.
+ restorePreviousScreen();
+});
 </script>
 <script>
 // GLORYA'SHOP MANAGER PWA: register service worker on the GitHub Pages project path.

@@ -322,6 +322,71 @@ body > header,
 }
 
 </style>
+<style>
+
+/* Sidebar GLORYA'SHOP: putih, lebih ramping, teks hitam dan pilihan emas. */
+@media(min-width:701px){
+ .app-sidebar{
+  width:190px!important;
+  padding:18px 11px!important;
+  background:#ffffff!important;
+  border-right:1px solid #e5e7eb;
+  box-shadow:3px 0 14px rgba(20,35,25,.08)!important;
+  gap:22px!important;
+ }
+ body .wrap{
+  margin-left:190px!important;
+  max-width:calc(100% - 190px)!important;
+  width:calc(100% - 190px)!important;
+ }
+ body header,body .foot{margin-left:190px!important}
+ .app-menu-toggle{left:202px!important}
+ body.sidebar-collapsed .app-sidebar{width:68px!important;padding:18px 7px!important}
+ body.sidebar-collapsed .wrap{
+  margin-left:68px!important;max-width:calc(100% - 68px)!important;width:calc(100% - 68px)!important
+ }
+ body.sidebar-collapsed header,body.sidebar-collapsed .foot{margin-left:68px!important}
+ body.sidebar-collapsed .app-menu-toggle{left:80px!important}
+}
+@media(max-width:700px){
+ .app-sidebar{
+  width:min(76vw,250px)!important;
+  padding:18px 12px!important;
+  background:#ffffff!important;
+  border-right:1px solid #e5e7eb;
+  box-shadow:8px 0 24px rgba(20,35,25,.14)!important;
+ }
+}
+.app-sidebar-brand{
+ color:#17231b!important;
+ border-bottom:1px solid #e5e7eb!important;
+ padding:4px 7px 18px!important;
+}
+.app-sidebar-brand small{color:#66736a!important}
+.app-sidebar-links button{
+ color:#171717!important;
+ background:transparent!important;
+ border:1px solid transparent!important;
+ font-size:13px!important;
+ min-height:46px!important;
+ padding:9px 10px!important;
+}
+.app-sidebar-links button .nav-ico{
+ filter:none!important;
+ color:#171717!important;
+}
+.app-sidebar-links button.active{
+ color:#c58b00!important;
+ background:#fff6d9!important;
+ border-color:#f0d98e!important;
+ box-shadow:0 2px 7px rgba(140,100,0,.10)!important;
+}
+.app-sidebar-links button.active .nav-ico{
+ filter:none!important;
+ color:#c58b00!important;
+}
+
+</style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
  <div style="width:min(100%,390px);background:#fffdf4;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px #0003">

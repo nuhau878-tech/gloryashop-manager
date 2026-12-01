@@ -387,6 +387,35 @@ body > header,
 }
 
 </style>
+<style>
+
+/* Sidebar toggle berada di dalam panel, bukan mengambang di area kerja. */
+.app-sidebar{gap:14px!important}
+.app-menu-toggle{
+ position:static!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 36px!important;width:36px!important;height:36px!important;margin:0 0 2px auto!important;
+ padding:0!important;border:1px solid #d8dee5!important;border-radius:10px!important;
+ background:#f3f5f4!important;color:#202820!important;box-shadow:none!important;font-size:19px!important;cursor:pointer;
+}
+.app-sidebar-brand{margin-top:0!important}
+.app-sidebar-links button{color:#252525!important;background:#fff!important;border:1px solid transparent!important;
+ transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+.app-sidebar-links button.active{color:#a87500!important;background:#fff0bf!important;border:1px solid #e5bd50!important;
+ box-shadow:inset 4px 0 0 #d6a21b,0 2px 8px rgba(154,111,0,.13)!important;font-weight:800!important}
+.app-sidebar-links button.active .nav-ico{color:#a87500!important;filter:none!important;transform:scale(1.08)}
+.app-sidebar-links button:not(.active){color:#252525!important;background:#fff!important}
+.app-sidebar-links button:not(.active) .nav-ico{color:#252525!important;filter:none!important}
+@media(min-width:701px){.app-menu-toggle{left:auto!important;top:auto!important;z-index:auto!important}}
+@media(max-width:700px){
+ .app-menu-toggle{position:static!important}
+ body:not(.sidebar-open):not(.home-view)::before{content:"☰";position:fixed;z-index:998;left:0;top:14px;width:24px;height:38px;
+ display:flex;align-items:center;justify-content:center;border-radius:0 9px 9px 0;background:#fff;color:#222;border:1px solid #ddd;
+ box-shadow:1px 2px 6px #0002;pointer-events:none}
+ body:not(.sidebar-open):not(.home-view) #appMenuToggle{position:fixed!important;left:0!important;top:14px!important;width:24px!important;
+ height:38px!important;opacity:0!important;z-index:1004!important;margin:0!important}
+}
+
+</style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
  <div style="width:min(100%,390px);background:#fffdf4;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px #0003">
@@ -553,10 +582,10 @@ body > header,
 </section>
 <section id="newProduct" class="screen"><div class="topline"><h2>Tambah Produk Baru</h2><button class="secondary" onclick="show('sales')">Kembali</button></div><div class="notice">Satu formulir dan satu database bersama untuk Penjualan Produk dan Stok Gudang.</div><div class="card"><div class="formgrid"><div><label>Nama produk</label><input id="newName"></div><div><label>Satuan</label><select id="newUnit"><option>kg</option><option>pcs</option></select></div><div><label>Varian (opsional)</label><input id="newVariants" placeholder="Pisahkan dengan koma"></div><div><label>Stok awal</label><input type="number" id="newStock" min="0"></div><div><label>Catatan</label><input id="newNote"></div></div><button class="section" onclick="saveNewProduct()">Simpan Produk</button></div></section>
 <section id="settings" class="screen"><div class="topline"><h2>Pengaturan Aplikasi</h2><button class="secondary" onclick="goHome()">Beranda</button></div><div class="card"><h3>Database &amp; Cadangan</h3><p class="muted">Simpan salinan data GLORYA'SHOP ke perangkat ini. File cadangan berisi catatan pembukuan dan stok yang tersimpan di browser.</p><button onclick="downloadBackup()">Unduh Cadangan Data</button></div><div class="card"><h3>Tentang Aplikasi</h3><p>GLORYA'SHOP MANAGER</p><small class="muted">Prototype offline-first · Data tersimpan di perangkat/browser ini.</small></div></section>
- <button type="button" class="app-menu-toggle" id="appMenuToggle" aria-label="Buka menu" onclick="toggleAppSidebar()">☰</button>
  <button type="button" class="app-sidebar-scrim" id="appSidebarScrim" aria-label="Tutup menu" onclick="toggleAppSidebar(false)"></button>
  <nav class="app-sidebar" id="globalBottomNav" aria-label="Navigasi utama">
-  <div class="app-sidebar-brand"><span>🌿</span><div><b>GLORYA'SHOP</b><small>MANAGER</small></div></div>
+  <button type="button" class="app-menu-toggle" id="appMenuToggle" aria-label="Buka menu" onclick="toggleAppSidebar()">☰</button>
+ <div class="app-sidebar-brand"><span>🌿</span><div><b>GLORYA'SHOP</b><small>MANAGER</small></div></div>
   <div class="app-sidebar-links">
    <button data-nav="businessSales" class="active" onclick="show('salesHub')"><span class="nav-ico">🛍️</span>Jualan Online</button>
    <button data-nav="businessFarm" onclick="show('farmHome')"><span class="nav-ico">🌱</span>Pertanian</button>
@@ -645,9 +674,13 @@ function goBack(){
 }
 function goHome(){screenHistory=[];show('home',{push:false})}
 function updateGlobalNavigation(id){
- const farmScreens=['farmHome','farmFinance','harvest','capital'];
+ const farmScreens=['farmHome','farmFinance','harvest','capital','autofinance'];
  const active=farmScreens.includes(id)?'businessFarm':'businessSales';
- document.querySelectorAll('#globalBottomNav [data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===active));
+ document.querySelectorAll('#globalBottomNav [data-nav]').forEach(b=>{
+  const selected=b.dataset.nav===active;
+  b.classList.toggle('active',selected);
+  b.setAttribute('aria-current',selected?'page':'false');
+ });
  document.body.classList.remove('sidebar-open');
 }
 function openBusiness(which){show(which==='sales'?'salesHub':'farmHome')}

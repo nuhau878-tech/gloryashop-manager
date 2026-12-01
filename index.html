@@ -247,7 +247,7 @@ header .back{cursor:pointer;touch-action:manipulation;}
  <div style="width:min(100%,390px);background:#fffdf4;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px #0003">
   <div style="font-size:42px">🌿</div><h2 style="margin:8px 0;color:#205b2b">GLORYA'SHOP MANAGER</h2>
   <p style="margin:0 0 18px;color:#52634f">Masuk menggunakan akun Google pemilik untuk membuka aplikasi dan menyinkronkan data.</p>
-  <button id="googleLoginBtn" onclick="loginGoogle()" style="width:100%;padding:13px;border-radius:12px;background:#205b2b;color:white;font-weight:750;font-size:15px">Masuk dengan Google</button>
+  <button id="googleLoginBtn" onclick="loginGoogle()" style="display:none;width:100%;padding:13px;border-radius:12px;background:#205b2b;color:white;font-weight:750;font-size:15px">Masuk dengan Google</button>
   <p id="gateStatus" style="font-size:12px;line-height:1.5;color:#52634f;margin:14px 0 0">Memeriksa sesi akun…</p>
  </div>
 </div>
@@ -428,13 +428,24 @@ const auth=firebase.auth();
 const cloudDb=firebase.firestore();
 let cloudDocRef=null,cloudUnsubscribe=null,applyingCloudData=false;
 function cloudStatus(message){const el=document.getElementById('cloudStatus');if(el)el.textContent=message}
-function showGate(message){document.getElementById('cloudGate').style.display='flex';document.getElementById('gateStatus').textContent=message||''}
+function showGate(message){const gate=document.getElementById('cloudGate');const btn=document.getElementById('googleLoginBtn');gate.style.display='flex';btn.style.display='block';btn.disabled=false;document.getElementById('gateStatus').textContent=message||'Silakan masuk menggunakan akun Google pemilik.'}
 function showApp(){document.getElementById('cloudGate').style.display='none'}
-async function loginGoogle(){const btn=document.getElementById('googleLoginBtn');try{btn.disabled=true;document.getElementById('gateStatus').textContent='Membuka jendela login Google…';await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await auth.signInWithPopup(provider)}catch(e){btn.disabled=false;let d=e.message||'Periksa koneksi dan pengaturan Firebase.';if(e.code==='auth/popup-blocked')d='Pop-up diblokir browser. Izinkan pop-up untuk situs aplikasi.';if(e.code==='auth/popup-closed-by-user')d='Jendela login ditutup sebelum selesai.';if(e.code==='auth/unauthorized-domain')d='Domain aplikasi belum diizinkan di Firebase.';document.getElementById('gateStatus').textContent='Login gagal ('+(e.code||'unknown')+'): '+d;console.error(e)}}
+async function loginGoogle(){const btn=document.getElementById('googleLoginBtn');try{btn.disabled=true;document.getElementById('gateStatus').textContent='Membuka jendela login Google…';await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);const provider=new firebase.auth.GoogleAuthProvider();await auth.signInWithPopup(provider)}catch(e){btn.disabled=false;let d=e.message||'Periksa koneksi dan pengaturan Firebase.';if(e.code==='auth/popup-blocked')d='Pop-up diblokir browser. Izinkan pop-up untuk situs aplikasi.';if(e.code==='auth/popup-closed-by-user')d='Jendela login ditutup sebelum selesai.';if(e.code==='auth/unauthorized-domain')d='Domain aplikasi belum diizinkan di Firebase.';document.getElementById('gateStatus').textContent='Login gagal ('+(e.code||'unknown')+'): '+d;console.error(e)}}
 async function logoutGoogle(){try{await auth.signOut()}catch(e){alert('Gagal keluar: '+e.message)}}
 function save(){localStorage.setItem('gloryashop_db',JSON.stringify(db));renderAll();if(cloudDocRef&&!applyingCloudData){cloudStatus(navigator.onLine?'Menyinkronkan perubahan…':'Offline · data tersimpan di perangkat');cloudDocRef.set({payload:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>cloudStatus(navigator.onLine?'Tersinkron ke cloud':'Offline · menunggu jaringan')).catch(e=>cloudStatus('Sinkronisasi tertunda: '+e.message))}}
 async function connectCloud(user){if((user.email||'').toLowerCase()!==OWNER_EMAIL||!user.emailVerified){showGate('Akun terdeteksi: '+(user.email||'tidak tersedia')+'. Gunakan akun pemilik '+OWNER_EMAIL+' yang terverifikasi.');await auth.signOut();return}showApp();cloudStatus(navigator.onLine?'Terhubung · menyiapkan sinkronisasi…':'Offline · data lokal tersedia');try{await cloudDb.enablePersistence({synchronizeTabs:true})}catch(e){if(e.code!=='failed-precondition'&&e.code!=='unimplemented')console.warn(e)}cloudDocRef=cloudDb.collection('owners').doc(user.uid).collection('appData').doc('main');if(cloudUnsubscribe)cloudUnsubscribe();cloudUnsubscribe=cloudDocRef.onSnapshot({includeMetadataChanges:true},snap=>{if(snap.metadata.hasPendingWrites)return;if(snap.exists&&snap.data().payload){applyingCloudData=true;db=snap.data().payload;db.transfers=db.transfers||[];db.farmLedger=db.farmLedger||[];db.debts=(db.debts||[]).map(d=>({...d,paid:Number(d.paid||0),payments:d.payments||[]}));localStorage.setItem('gloryashop_db',JSON.stringify(db));renderAll();applyingCloudData=false;cloudStatus(snap.metadata.fromCache?'Data lokal · menunggu jaringan':'Tersinkron ke cloud')}else if(!snap.metadata.fromCache){cloudDocRef.set({payload:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>cloudStatus('Data awal tersimpan ke cloud')).catch(e=>cloudStatus('Gagal menyimpan: '+e.message))}},e=>cloudStatus('Masalah sinkronisasi: '+e.message))}
-auth.onAuthStateChanged(user=>{if(user){connectCloud(user).catch(e=>{console.error(e);showGate('Gagal menghubungkan cloud: '+e.message)})}else{cloudDocRef=null;if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}showGate('Silakan masuk menggunakan akun Google pemilik.');document.getElementById('googleLoginBtn').disabled=false}});
+// Tunggu Firebase memulihkan sesi tersimpan sebelum menampilkan tombol login.
+document.getElementById('googleLoginBtn').style.display='none';
+document.getElementById('gateStatus').textContent='Memeriksa sesi akun tersimpan…';
+auth.onAuthStateChanged(user=>{
+ if(user){
+  connectCloud(user).catch(e=>{console.error(e);showGate('Gagal menghubungkan cloud: '+e.message)});
+ }else{
+  cloudDocRef=null;
+  if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}
+  showGate('Sesi akun tidak ditemukan. Silakan masuk kembali menggunakan akun Google pemilik.');
+ }
+});
 window.addEventListener('online',()=>{if(cloudDocRef){cloudStatus('Internet tersedia · menyinkronkan…');cloudDocRef.set({payload:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(e=>cloudStatus('Sinkronisasi tertunda: '+e.message))}});
 window.addEventListener('offline',()=>cloudStatus('Offline · perubahan disimpan di perangkat'));
 function money(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}

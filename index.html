@@ -244,6 +244,18 @@ header .back{cursor:pointer;touch-action:manipulation;}
 /* Navigasi bawah disembunyikan khusus saat halaman Beranda aktif. */
 body.home-view{padding-bottom:0}
 body.home-view #globalBottomNav{display:none!important}
+
+/* Sidebar navigasi utama GLORYA'SHOP */
+body.home-view #globalBottomNav{display:flex!important}
+.app-sidebar{position:fixed!important;z-index:1000!important;top:0;bottom:0;left:0;width:224px;background:linear-gradient(180deg,#174f29,#0e3f25);padding:22px 14px;display:flex!important;flex-direction:column;gap:28px;box-shadow:4px 0 18px #102b1728}
+.app-sidebar-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px;border-bottom:1px solid #ffffff30;color:#fff}
+.app-sidebar-brand>span{font-size:31px}.app-sidebar-brand b{display:block;font-size:15px;letter-spacing:.4px}.app-sidebar-brand small{display:block;color:#dcebd8;font-size:10px;letter-spacing:2px;margin-top:2px}
+.app-sidebar-links{display:flex;flex-direction:column;gap:8px}.app-sidebar-links button{width:100%;min-height:52px;display:flex;align-items:center;gap:13px;padding:10px 13px;border-radius:13px;background:transparent;color:#e9f2e6;text-align:left;font-size:14px;font-weight:700}
+.app-sidebar-links button .nav-ico{width:27px;text-align:center;font-size:22px;line-height:1}.app-sidebar-links button.active{background:#2d783b;color:#ffd04a;box-shadow:0 3px 9px #092b1738}
+.app-menu-toggle{display:none;position:fixed;z-index:1002;top:12px;left:12px;width:44px;height:44px;padding:0;border-radius:12px;background:#174f29;color:#fff;font-size:23px;box-shadow:0 3px 12px #0003}
+.app-sidebar-scrim{display:none}
+@media(min-width:701px){body .wrap{margin-left:224px;margin-right:0;max-width:calc(100% - 224px);width:calc(100% - 224px)}body header,body .foot{margin-left:224px}}
+@media(max-width:700px){.app-sidebar{width:min(82vw,285px);transform:translateX(-110%);transition:transform .22s ease;box-shadow:8px 0 28px #0004}body.sidebar-open .app-sidebar{transform:translateX(0)}.app-menu-toggle{display:block}.app-sidebar-scrim{display:none;position:fixed;inset:0;z-index:999;background:#07170dcc;border:0;border-radius:0;padding:0}body.sidebar-open .app-sidebar-scrim{display:block}body.home-view #globalBottomNav{display:flex!important}#home.screen.active{padding-top:54px}}
 </style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
@@ -400,12 +412,17 @@ body.home-view #globalBottomNav{display:none!important}
 </section>
 <section id="newProduct" class="screen"><div class="topline"><h2>Tambah Produk Baru</h2><button class="secondary" onclick="show('sales')">Kembali</button></div><div class="notice">Satu formulir dan satu database bersama untuk Penjualan Produk dan Stok Gudang.</div><div class="card"><div class="formgrid"><div><label>Nama produk</label><input id="newName"></div><div><label>Satuan</label><select id="newUnit"><option>kg</option><option>pcs</option></select></div><div><label>Varian (opsional)</label><input id="newVariants" placeholder="Pisahkan dengan koma"></div><div><label>Stok awal</label><input type="number" id="newStock" min="0"></div><div><label>Catatan</label><input id="newNote"></div></div><button class="section" onclick="saveNewProduct()">Simpan Produk</button></div></section>
 <section id="settings" class="screen"><div class="topline"><h2>Pengaturan Aplikasi</h2><button class="secondary" onclick="goHome()">Beranda</button></div><div class="card"><h3>Database &amp; Cadangan</h3><p class="muted">Simpan salinan data GLORYA'SHOP ke perangkat ini. File cadangan berisi catatan pembukuan dan stok yang tersimpan di browser.</p><button onclick="downloadBackup()">Unduh Cadangan Data</button></div><div class="card"><h3>Tentang Aplikasi</h3><p>GLORYA'SHOP MANAGER</p><small class="muted">Prototype offline-first · Data tersimpan di perangkat/browser ini.</small></div></section>
- <nav class="home-bottom-nav" id="globalBottomNav" aria-label="Navigasi utama">
-  <button data-nav="home" class="active" onclick="goHome()"><span class="nav-ico">⌂</span>Beranda</button>
-  <button data-nav="stock" onclick="show('stock')"><span class="nav-ico">▣</span>Stok</button>
-  <button data-nav="sales" onclick="show('salesHome')"><span class="nav-ico">⊕</span>Transaksi</button>
-  <button data-nav="reports" onclick="show('autofinance')"><span class="nav-ico">▥</span>Laporan</button>
-  <button data-nav="settings" onclick="show('settings')"><span class="nav-ico">⚙</span>Pengaturan</button>
+ <button type="button" class="app-menu-toggle" id="appMenuToggle" aria-label="Buka menu" onclick="toggleAppSidebar()">☰</button>
+ <button type="button" class="app-sidebar-scrim" id="appSidebarScrim" aria-label="Tutup menu" onclick="toggleAppSidebar(false)"></button>
+ <nav class="app-sidebar" id="globalBottomNav" aria-label="Navigasi utama">
+  <div class="app-sidebar-brand"><span>🌿</span><div><b>GLORYA'SHOP</b><small>MANAGER</small></div></div>
+  <div class="app-sidebar-links">
+   <button data-nav="home" class="active" onclick="goHome()"><span class="nav-ico">⌂</span>Beranda</button>
+   <button data-nav="stock" onclick="show('stock')"><span class="nav-ico">▣</span>Stok</button>
+   <button data-nav="sales" onclick="show('salesHome')"><span class="nav-ico">⊕</span>Transaksi</button>
+   <button data-nav="reports" onclick="show('autofinance')"><span class="nav-ico">▥</span>Laporan</button>
+   <button data-nav="settings" onclick="show('settings')"><span class="nav-ico">⚙</span>Pengaturan</button>
+  </div>
  </nav>
 </div><div class="foot">GLORYA'SHOP MANAGER · Prototype offline-first · Data tersimpan di perangkat/browser ini</div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -636,6 +653,7 @@ function installScreenToolbar(){
   updateGlobalNavigation(active?active.id:'home');
 }
 document.addEventListener('DOMContentLoaded',installScreenToolbar);
+function toggleAppSidebar(force){const open=typeof force==='boolean'?force:!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);}
 function updateGlobalNavigation(id){
   const sales=['salesHome','sales','ledger','debts'];
   const farm=['farmHome','farmFinance','harvest','capital','autofinance'];
@@ -645,6 +663,7 @@ function updateGlobalNavigation(id){
   document.querySelectorAll('#globalBottomNav [data-nav]').forEach(function(b){
     b.classList.toggle('active',b.dataset.nav===active);
   });
+  document.body.classList.remove('sidebar-open');
 }
 window.addEventListener('popstate',function(){goBack();});
 </script>

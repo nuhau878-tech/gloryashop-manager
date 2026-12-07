@@ -1340,17 +1340,19 @@ function installScreenToolbar(){
 document.addEventListener('DOMContentLoaded',installScreenToolbar);
 function placeSidebarToggle(){
  const btn=document.getElementById('appMenuToggle');
- const panel=document.getElementById('globalBottomNav');
- if(!btn||!panel)return;
+ if(!btn)return;
+ // Keep the hamburger in the visible document layer on every screen.
+ if(btn.parentElement!==document.body) document.body.appendChild(btn);
  const mobile=window.matchMedia('(max-width:700px)').matches;
  const isOpen=mobile?document.body.classList.contains('sidebar-open'):!document.body.classList.contains('sidebar-collapsed');
- if(isOpen){
-  panel.insertBefore(btn,panel.firstChild);
-  btn.setAttribute('aria-label','Tutup menu');
- }else{
-  document.body.appendChild(btn);
-  btn.setAttribute('aria-label','Buka menu');
- }
+ btn.style.position='fixed';
+ btn.style.top='12px';
+ btn.style.left=mobile?'12px':(isOpen?'236px':'12px');
+ btn.style.zIndex='1200';
+ btn.style.display='flex';
+ btn.style.alignItems='center';
+ btn.style.justifyContent='center';
+ btn.setAttribute('aria-label',isOpen?'Tutup menu':'Buka menu');
 }
 function toggleAppSidebar(force){
  const mobile=window.matchMedia('(max-width:700px)').matches;
@@ -1510,5 +1512,12 @@ body.home-view #appMenuToggle{display:flex!important}
  window.placeSidebarToggle();
 })();
 </script>
+
+<style id="gloryashop-hamburger-visibility-fix">
+#appMenuToggle.app-menu-toggle{display:flex!important;position:fixed!important;top:12px!important;left:12px!important;z-index:1200!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important}
+@media(min-width:701px){body:not(.sidebar-collapsed) #appMenuToggle.app-menu-toggle{left:236px!important}body.sidebar-collapsed #appMenuToggle.app-menu-toggle{left:12px!important}}
+@media(max-width:700px){#appMenuToggle.app-menu-toggle{left:12px!important;top:12px!important}}
+</style>
+
 </body></html>
 

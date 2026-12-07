@@ -650,6 +650,168 @@ body.home-view .app-menu-toggle{display:flex!important}
 body{padding-bottom:0!important}
 
 </style>
+<style id="gloryashop-seller-centre-full-redesign">
+
+/* ==========================================================
+   GLORYA'SHOP MANAGER — unified Seller Centre-inspired UI
+   Visual layer only: existing data, IDs, handlers and workflows
+   are intentionally left unchanged.
+   ========================================================== */
+:root{
+ --sc-green:#0b6b3a;--sc-green-2:#16834b;--sc-ink:#202a24;--sc-muted:#718078;
+ --sc-bg:#f4f6f5;--sc-card:#fff;--sc-line:#e4e9e6;--sc-soft:#edf5ef;
+ --sc-gold:#d7a62a;--sc-shadow:0 2px 10px rgba(28,48,36,.055);
+}
+html{background:var(--sc-bg)}
+body{background:var(--sc-bg)!important;color:var(--sc-ink)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:14px;line-height:1.5}
+body.home-view{background:var(--sc-bg)!important;padding-bottom:0!important}
+.wrap{max-width:none!important;width:calc(100% - 244px)!important;margin:0 0 0 244px!important;padding:20px 24px 34px!important;transition:margin .2s ease,width .2s ease}
+body.sidebar-collapsed .wrap{margin-left:78px!important;width:calc(100% - 78px)!important}
+.screen{padding:0 0 26px!important;min-height:calc(100vh - 112px)}
+.screen.active{display:block!important}
+
+/* Persistent page toolbar and breadcrumb */
+#screenToolbar{position:sticky!important;top:0!important;z-index:900!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-height:66px!important;margin:-20px -24px 22px!important;padding:12px 24px!important;background:#fff!important;border:0!important;border-bottom:1px solid var(--sc-line)!important;box-shadow:0 2px 8px rgba(30,50,38,.045)!important}
+#screenToolbar .toolbar-title{font-size:16px!important;font-weight:750!important;color:#202b24!important;letter-spacing:.1px}
+#screenToolbar .toolbar-crumb{font-size:12px!important;color:#7b8880!important;margin-top:3px!important}
+#screenToolbar .toolbar-status{font-size:11px!important;color:#276b43!important;background:#eef7f0!important;border:1px solid #dcecdf!important;padding:6px 11px!important;border-radius:30px!important;white-space:nowrap}
+
+/* Sidebar: fixed, grouped, independently scrollable */
+.app-sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:224px!important;height:100vh!important;max-height:100vh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:12px!important;padding:16px 12px!important;background:#fff!important;color:var(--sc-ink)!important;border-right:1px solid var(--sc-line)!important;box-shadow:2px 0 12px rgba(30,50,38,.035)!important;z-index:1100!important}
+.app-sidebar-top{flex:0 0 auto!important;padding:5px 7px 15px!important;border-bottom:1px solid #edf0ee!important}
+.app-sidebar-brand{display:flex!important;align-items:center!important;gap:10px!important;padding:5px!important;color:var(--sc-ink)!important}
+.app-sidebar-brand>span{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;background:var(--sc-soft)!important;border-radius:11px!important;font-size:21px!important}
+.app-sidebar-brand b{font-size:13px!important;font-weight:800!important;color:#1f2c24!important}
+.app-sidebar-brand small{display:block!important;color:#89948d!important;font-size:10px!important;letter-spacing:1px!important}
+.app-sidebar-links{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:4px!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:2px 2px 16px!important}
+.app-sidebar-links button{min-height:39px!important;display:flex!important;align-items:center!important;gap:10px!important;padding:9px 11px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#46534b!important;text-align:left!important;font-size:12px!important;font-weight:550!important;box-shadow:none!important;cursor:pointer!important}
+.app-sidebar-links button:hover{background:#f5f8f6!important;color:var(--sc-green)!important}
+.app-sidebar-links button.sidebar-home{font-weight:700!important;color:#2d4937!important}
+.app-sidebar-links button.sidebar-group{justify-content:space-between!important;margin-top:9px!important;padding:9px 10px!important;color:#89948d!important;font-size:10px!important;font-weight:800!important;letter-spacing:.65px!important;text-transform:uppercase!important;background:#f7f9f8!important;border-color:#f0f2f1!important}
+.app-sidebar-links .sidebar-submenu{display:flex!important;flex-direction:column!important;gap:3px!important;padding:2px 0 6px 9px!important;border-left:1px solid #e7ede9!important;margin-left:10px!important}
+.app-sidebar-links .sidebar-submenu button{min-height:35px!important;padding:8px 10px!important;font-size:12px!important}
+.app-sidebar-links button.active,.app-sidebar-links button[aria-current="page"]{background:#eaf5ed!important;border-color:#dcecdf!important;color:#126638!important;font-weight:750!important}
+.app-sidebar-links button.active:before{content:"";width:3px;height:19px;background:var(--sc-green-2);border-radius:4px;margin-left:-10px;margin-right:7px}
+.app-sidebar-links .sidebar-chevron{font-size:14px!important;color:#9aa69e!important}
+#appMenuToggle{z-index:1120!important}
+
+/* Consistent page titles and section headings */
+.screen .topline,.page-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;padding:0 0 14px!important;margin:0 0 14px!important;border-bottom:1px solid var(--sc-line)!important;background:transparent!important}
+.screen .topline h2,.page-heading h2{margin:0!important;color:#202d25!important;font-size:21px!important;font-weight:760!important;letter-spacing:-.25px!important}
+.screen h3{color:#26352c!important;font-size:15px!important;font-weight:750!important;margin:0 0 12px!important}
+.screen .section,.seller-section-head{margin-top:22px!important}
+.seller-section-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:11px!important}
+.seller-section-head h2{font-size:15px!important;color:#26352c!important;font-weight:750!important;margin:0!important}
+.seller-section-head>span{font-size:11px!important;color:#87938b!important}
+.eyebrow{font-size:10px!important;letter-spacing:1px!important;font-weight:800!important;color:var(--sc-green)!important}
+
+/* Shared cards, KPI tiles, summaries */
+.screen .card,.seller-order-card,.seller-performance-card,.seller-quick-card,.stock-summary>div,.finance-kpi,.farm-kpi,.debt-total,.sum-box,.summary-box,.stat,.tile,.stock-action,.harvest-action,.finance-action{background:var(--sc-card)!important;border:1px solid var(--sc-line)!important;border-radius:11px!important;box-shadow:var(--sc-shadow)!important;color:var(--sc-ink)!important}
+.screen .card{padding:17px!important;margin:0 0 15px!important}
+.seller-welcome{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;padding:22px 24px!important;margin:0 0 22px!important;background:linear-gradient(115deg,#fff 0%,#f1f8f3 100%)!important;border:1px solid #e2ece5!important;border-radius:13px!important;box-shadow:var(--sc-shadow)!important;text-align:left!important}
+.seller-welcome h1{font-size:23px!important;line-height:1.25!important;margin:6px 0!important;color:#20372a!important}
+.seller-welcome p{margin:0!important;color:#748179!important;font-size:13px!important}
+.welcome-date{background:#fff!important;border:1px solid var(--sc-line)!important;border-radius:8px!important;padding:8px 12px!important;color:#66756b!important;font-size:12px!important;white-space:nowrap!important}
+.seller-order-grid,.seller-performance-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.seller-order-card{display:grid!important;grid-template-columns:38px 1fr!important;grid-template-rows:auto auto!important;align-items:center!important;column-gap:11px!important;text-align:left!important;padding:15px!important;cursor:pointer!important;transition:transform .15s ease,box-shadow .15s ease!important}
+.seller-order-card:hover,.seller-quick-card:hover,.stock-action:hover{transform:translateY(-1px)!important;box-shadow:0 5px 16px rgba(28,48,36,.09)!important}
+.seller-order-icon{grid-row:1/3!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border-radius:10px!important;background:#edf6ef!important;color:var(--sc-green)!important;font-size:19px!important}
+.seller-order-card strong{font-size:22px!important;line-height:1.2!important;color:#202c24!important}
+.seller-order-card small{font-size:11px!important;color:#7d8982!important}
+.seller-performance-card{padding:15px!important;min-width:0!important}
+.seller-performance-card>span,.seller-performance-card small{font-size:11px!important;color:#7c8981!important}
+.seller-performance-card strong,.seller-performance-card b{display:block!important;margin-top:7px!important;font-size:19px!important;color:#24372b!important}
+.seller-quick-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.seller-quick-card{padding:14px!important;min-width:0!important}
+.seller-notice,.notice{border:1px solid #e2ece5!important;border-radius:9px!important;background:#f0f7f2!important;color:#506b59!important;padding:12px 14px!important;font-size:12px!important}
+
+/* Module banners become consistent compact page headers */
+.sales-banner,.stock-banner,.finance-banner,.debt-banner,.harvest-banner,.farm-finance-banner{background:transparent!important;color:var(--sc-ink)!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 0 12px!important;margin:0 0 12px!important;border-bottom:1px solid var(--sc-line)!important}
+.sales-banner .catalog-brand,.stock-brand,.finance-brand,.debt-brand,.harvest-brand,.farm-finance-brand{display:none!important}
+.catalog-heading,.stock-banner-title,.finance-subtitle,.debt-title,.harvest-title,.farm-finance-title{color:#24352b!important;font-size:21px!important;font-weight:760!important}
+.sales-banner small,.stock-banner small,.harvest-banner small,.farm-finance-banner small{color:#7b8981!important;font-size:12px!important}
+
+/* Action shortcuts and module KPI areas */
+.stock-actions,.harvest-actions,.finance-actions,.debt-shortcuts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:11px!important;margin:0 0 16px!important}
+.stock-action,.harvest-action,.finance-action,.debt-shortcuts button{min-height:95px!important;padding:14px!important;text-align:left!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important}
+.stock-action>span,.harvest-action .ico,.finance-action .ficon,.debt-shortcuts .ico{font-size:22px!important;color:var(--sc-green)!important}
+.stock-action b,.harvest-action b,.finance-action b,.debt-shortcuts b{font-size:12px!important;color:#26362d!important}
+.stock-action small{font-size:10px!important;color:#7e8a83!important}
+.stock-summary,.finance-kpis,.farm-kpis,.debt-total-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))!important;gap:11px!important;margin:0 0 16px!important}
+.stock-summary>div,.finance-kpi,.farm-kpi,.debt-total{padding:15px!important;min-width:0!important}
+.stock-summary small,.finance-kpi small,.farm-kpi small,.debt-total small{color:#7b8981!important;font-size:11px!important}
+.stock-summary b,.finance-kpi b,.farm-kpi b,.debt-total strong{display:block!important;color:#24372b!important;font-size:19px!important;margin-top:5px!important}
+.finance-content,.farm-finance-content{padding:0!important}
+.finance-filters,.farm-period,.harvest-period{display:flex!important;gap:10px!important;flex-wrap:wrap!important;margin:0 0 14px!important}
+.finance-filter-item{background:#fff!important;border:1px solid var(--sc-line)!important;border-radius:9px!important;padding:9px 12px!important}
+.finance-category-columns,.farm-category-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.finance-category-columns>*,.farm-category-columns>*{min-width:0!important}
+
+/* Forms and controls */
+.screen label{display:block!important;color:#536159!important;font-size:11px!important;font-weight:650!important;margin:0 0 6px!important}
+.screen input,.screen select,.screen textarea{width:100%!important;min-height:39px!important;padding:9px 11px!important;border:1px solid #dfe6e1!important;border-radius:8px!important;background:#fff!important;color:#26342b!important;font:inherit!important;font-size:12px!important;box-shadow:none!important;outline:none!important}
+.screen input:focus,.screen select:focus,.screen textarea:focus{border-color:#72ad84!important;box-shadow:0 0 0 3px rgba(22,131,75,.09)!important}
+.screen input[readonly]{background:#f5f7f6!important;color:#6f7b73!important}
+.formgrid{gap:13px!important}
+.screen button{border-radius:8px!important;font-family:inherit!important;transition:background .15s ease,border-color .15s ease,transform .15s ease!important}
+.screen button:not(.secondary):not(.back):not(.danger){background:var(--sc-green)!important;border-color:var(--sc-green)!important;color:#fff!important;font-weight:700!important}
+.screen button:not(.secondary):not(.back):not(.danger):hover{background:#09582f!important}
+.screen button.secondary,.screen button.back{background:#f6f8f7!important;border:1px solid #dfe7e1!important;color:#43574a!important;font-weight:650!important}
+.screen button.danger{background:#fff3f1!important;color:#b53a31!important;border:1px solid #f1d6d2!important}
+
+/* Tables: readable, compact, horizontal scroll on phones */
+.tablewrap{width:100%!important;overflow-x:auto!important;border:1px solid var(--sc-line)!important;border-radius:9px!important;background:#fff!important}
+.screen table{width:100%!important;min-width:560px!important;border-collapse:separate!important;border-spacing:0!important;font-size:12px!important}
+.screen th{background:#f5f8f6!important;color:#66756c!important;font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.45px!important;padding:11px 12px!important;border-bottom:1px solid var(--sc-line)!important;white-space:nowrap!important}
+.screen td{padding:11px 12px!important;color:#344239!important;border-bottom:1px solid #edf0ee!important;vertical-align:middle!important}
+.screen tbody tr:last-child td{border-bottom:0!important}
+.screen tbody tr:hover{background:#fafcfb!important}
+.muted,.screen .muted{color:#7b8880!important}
+
+/* Reports, harvest and farming dashboards */
+.report-link-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.report-link-list button{min-height:44px!important;padding:11px 13px!important;background:#f7faf8!important;color:#355341!important;border:1px solid #e3ebe5!important;border-radius:8px!important;text-align:left!important}
+.harvest-tabs,.debt-tabs{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin:0 0 14px!important}
+.harvest-tabs button,.debt-tabs button{padding:8px 12px!important;background:#f5f8f6!important;color:#52645a!important;border:1px solid var(--sc-line)!important}
+.harvest-tabs button.active,.debt-tabs button.active{background:#eaf5ed!important;color:var(--sc-green)!important;border-color:#cfe4d4!important}
+.farm-lower-grid,.seller-performance-grid{align-items:stretch!important}
+
+/* Remove old duplicate bottom bars; sidebar is the single navigation system */
+.home-bottom-nav,.catalog-bottom,.finance-bottom-nav,.debt-bottom,.harvest-bottom{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body{padding-bottom:0!important}
+
+/* Mobile/tablet: drawer sidebar, full-width workspace, stacked cards */
+@media(max-width:900px){
+ .wrap{width:100%!important;margin:0!important;padding:14px 14px 28px!important}
+ #screenToolbar{margin:-14px -14px 17px!important;padding:11px 15px!important;min-height:60px!important}
+ .app-sidebar{width:min(82vw,290px)!important;transform:translateX(-110%)!important;transition:transform .22s ease!important;box-shadow:8px 0 28px rgba(0,0,0,.13)!important}
+ body.sidebar-open .app-sidebar{transform:translateX(0)!important}
+ #appSidebarScrim{display:none!important;position:fixed!important;inset:0!important;background:rgba(15,25,18,.42)!important;border:0!important;z-index:1090!important}
+ body.sidebar-open #appSidebarScrim{display:block!important}
+ #appMenuToggle{position:fixed!important;top:10px!important;left:10px!important;width:40px!important;height:40px!important;border-radius:10px!important;background:#fff!important;color:#174c2c!important;border:1px solid var(--sc-line)!important;box-shadow:0 2px 9px rgba(0,0,0,.12)!important}
+ body.sidebar-open #appMenuToggle{z-index:1120!important}
+ .seller-order-grid,.seller-performance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .finance-category-columns,.farm-category-columns{grid-template-columns:1fr!important}
+ .screen{min-height:calc(100vh - 85px)!important}
+}
+@media(max-width:560px){
+ .seller-welcome{align-items:flex-start!important;flex-direction:column!important;padding:17px!important}
+ .seller-welcome h1{font-size:19px!important}
+ .seller-order-grid,.seller-performance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .seller-order-card{padding:11px!important;grid-template-columns:31px 1fr!important;column-gap:8px!important}
+ .seller-order-icon{width:31px!important;height:31px!important;font-size:16px!important}
+ .seller-order-card strong{font-size:18px!important}
+ .seller-order-card small{font-size:10px!important}
+ .seller-quick-grid,.report-link-list{grid-template-columns:1fr!important}
+ .stock-actions,.harvest-actions,.finance-actions,.debt-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stock-summary,.finance-kpis,.farm-kpis,.debt-total-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .screen .topline h2,.page-heading h2,.catalog-heading,.stock-banner-title,.finance-subtitle,.debt-title,.harvest-title,.farm-finance-title{font-size:18px!important}
+ .screen .card{padding:13px!important}
+ .screen .formgrid{grid-template-columns:1fr!important}
+ #screenToolbar .toolbar-status{max-width:125px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
+
+</style>
 </head><body class="home-view">
 <div id="cloudGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#174a24,#286b2f);color:#183b22;font-family:system-ui,sans-serif">
  <div style="width:min(100%,390px);background:#fffdf4;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px #0003">
@@ -1287,93 +1449,66 @@ if ('serviceWorker' in navigator) {
  else initSellerSidebar();
 })();
 </script>
-</body></html>
 
-<!-- GLORYA'SHOP SIDEBAR HOTFIX: one visible, reachable toggle on mobile and desktop. -->
-<style id="glorya-sidebar-hotfix">
-/* Clear earlier conflicting pseudo-button and invisible hit-area rules. */
-body:not(.home-view) #appMenuToggle,
-body.home-view #appMenuToggle {
-  display:flex!important; visibility:visible!important; opacity:1!important;
-  pointer-events:auto!important; position:fixed!important;
-  width:42px!important; height:42px!important; min-width:42px!important;
-  padding:0!important; margin:0!important; border-radius:11px!important;
-  align-items:center!important; justify-content:center!important;
-  background:#fff!important; color:#1d3425!important;
-  border:1px solid #dce5dc!important; box-shadow:0 2px 9px #0002!important;
-  font-size:21px!important; line-height:1!important;
+<!-- GLORYA'SHOP SIDEBAR FIX v2 -->
+<style id="glorya-sidebar-fix-v2">
+#appMenuToggle{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;position:fixed!important;z-index:1205!important;
+ top:12px!important;left:12px!important;width:42px!important;height:42px!important;
+ min-width:42px!important;padding:0!important;margin:0!important;
+ align-items:center!important;justify-content:center!important;
+ border-radius:11px!important;background:#fff!important;color:#174c2c!important;
+ border:1px solid #dce5dc!important;box-shadow:0 2px 9px #0002!important;
+ font-size:21px!important;line-height:1!important;
 }
-body:not(.sidebar-open):not(.home-view)::before { content:none!important; display:none!important; }
-body.home-view::before { content:none!important; }
-#globalBottomNav.app-sidebar { z-index:1100!important; }
-#appSidebarScrim { z-index:1090!important; }
-#appMenuToggle { z-index:1110!important; }
-@media(max-width:700px) {
-  #globalBottomNav.app-sidebar {
-    position:fixed!important; top:0!important; bottom:0!important; left:0!important;
-    height:100dvh!important; max-height:100dvh!important;
-    width:min(82vw,285px)!important; overflow-y:auto!important;
-    transform:translateX(-110%)!important;
-    transition:transform .22s ease!important;
-  }
-  body.sidebar-open #globalBottomNav.app-sidebar { transform:translateX(0)!important; }
-  #appSidebarScrim { position:fixed!important; inset:0!important; display:none!important; }
-  body.sidebar-open #appSidebarScrim { display:block!important; }
-  #appMenuToggle { top:12px!important; left:12px!important; }
-  body.home-view #appMenuToggle { display:flex!important; }
-}
-@media(min-width:701px) {
-  #appMenuToggle { top:12px!important; left:12px!important; }
-  body.sidebar-collapsed #globalBottomNav.app-sidebar { transform:translateX(-110%)!important; }
+body.home-view #appMenuToggle{display:flex!important}
+@media(max-width:700px){
+ #globalBottomNav.app-sidebar{z-index:1100!important}
+ #appSidebarScrim{z-index:1090!important}
 }
 </style>
-<script id="glorya-sidebar-hotfix-js">
+<script id="glorya-sidebar-fix-v2-js">
 (function(){
-  const menuButton = document.getElementById('appMenuToggle');
-  const sidebar = document.getElementById('globalBottomNav');
-  const scrim = document.getElementById('appSidebarScrim');
-  if(!menuButton || !sidebar) return;
-
-  function mobileMode(){ return window.matchMedia('(max-width:700px)').matches; }
-
-  // Keep the actual button visible and interactive: inside the panel when open,
-  // floating at the screen edge when closed.
-  window.placeSidebarToggle = function(){
-    const isOpen = mobileMode()
-      ? document.body.classList.contains('sidebar-open')
-      : !document.body.classList.contains('sidebar-collapsed');
-    if(isOpen){
-      if(menuButton.parentElement !== sidebar) sidebar.insertBefore(menuButton, sidebar.firstChild);
-      menuButton.setAttribute('aria-label','Tutup menu');
-      menuButton.textContent='×';
-    } else {
-      if(menuButton.parentElement !== document.body) document.body.appendChild(menuButton);
-      menuButton.setAttribute('aria-label','Buka menu');
-      menuButton.textContent='☰';
-    }
-  };
-
-  window.toggleAppSidebar = function(force){
-    const open = typeof force === 'boolean' ? force :
-      (mobileMode()
-        ? !document.body.classList.contains('sidebar-open')
-        : document.body.classList.contains('sidebar-collapsed'));
-    if(mobileMode()){
-      document.body.classList.toggle('sidebar-open',open);
-    } else {
-      document.body.classList.toggle('sidebar-collapsed',!open);
-    }
-    window.placeSidebarToggle();
-  };
-
-  if(scrim) scrim.addEventListener('click',function(){window.toggleAppSidebar(false)});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape' && document.body.classList.contains('sidebar-open')){
-      window.toggleAppSidebar(false);
-    }
-  });
-  window.addEventListener('resize',window.placeSidebarToggle);
-  window.placeSidebarToggle();
+ const btn=document.getElementById('appMenuToggle');
+ const panel=document.getElementById('globalBottomNav');
+ if(!btn||!panel)return;
+ const mobile=()=>matchMedia('(max-width:700px)').matches;
+ window.placeSidebarToggle=function(){
+   const open=mobile()?document.body.classList.contains('sidebar-open')
+      :!document.body.classList.contains('sidebar-collapsed');
+   if(open){
+     if(btn.parentElement!==panel) panel.insertBefore(btn,panel.firstChild);
+     btn.textContent='×'; btn.setAttribute('aria-label','Tutup menu');
+   }else{
+     if(btn.parentElement!==document.body) document.body.appendChild(btn);
+     btn.textContent='☰'; btn.setAttribute('aria-label','Buka menu');
+   }
+ };
+ window.toggleAppSidebar=function(force){
+   const open=typeof force==='boolean'?force:
+     (mobile()?!document.body.classList.contains('sidebar-open')
+       :document.body.classList.contains('sidebar-collapsed'));
+   if(mobile()) document.body.classList.toggle('sidebar-open',open);
+   else document.body.classList.toggle('sidebar-collapsed',!open);
+   window.placeSidebarToggle();
+ };
+ // Close the mobile drawer after choosing a destination, then restore the floating button.
+ panel.addEventListener('click',function(e){
+   const nav=e.target.closest('button[data-nav],button[onclick*="show("]');
+   if(nav&&mobile()){
+     requestAnimationFrame(()=>window.toggleAppSidebar(false));
+   }
+ });
+ const observer=new MutationObserver(()=>requestAnimationFrame(window.placeSidebarToggle));
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('resize',window.placeSidebarToggle);
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&document.body.classList.contains('sidebar-open'))
+     window.toggleAppSidebar(false);
+ });
+ window.placeSidebarToggle();
 })();
 </script>
+</body></html>
 
